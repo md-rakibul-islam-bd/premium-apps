@@ -4,13 +4,41 @@
     "announce": "—⚡ শুধুই প্রিমিয়াম অ্যাপস এখানে — যে'কোনো প্রয়োজনে নিচের কন্টাক্ট বাটন ব্যবহার করুন ⚡—",
     "demo": false,
     "contacts": [
-      { "kind": "gmail", "label": "Gmail", "url": "premium.apps.byrakib@gmail.com" },
-      { "kind": "github", "label": "GitHub", "url": "https://github.com/md-rakibul-islam-bd" },
-      { "kind": "instagram", "label": "Instagram", "url": "https://www.instagram.com/md.rakibul.islam__" },
-      { "kind": "gmail", "label": "Threads", "url": "https://www.threads.com/@md.rakibul.islam__" },
-      { "kind": "telegram", "label": "Telegram", "url": "https://t.me/md_rakibul_islam_bd" },
-      { "kind": "pinterest", "label": "Pinterest", "url": "https://pin.it/md_rakibul_islam_bd" },
-      { "kind": "gmail", "label": "TikTok", "url": "https://www.tiktok.com/@md.rakibul.islam__" }
+      {
+        "kind": "gmail",
+        "label": "Gmail",
+        "url": "premium.apps.byrakib@gmail.com"
+      },
+      {
+        "kind": "github",
+        "label": "GitHub",
+        "url": "https://github.com/md-rakibul-islam-bd"
+      },
+      {
+        "kind": "instagram",
+        "label": "Instagram",
+        "url": "https://www.instagram.com/md.rakibul.islam__"
+      },
+      {
+        "kind": "threads",
+        "label": "Threads",
+        "url": "https://www.threads.com/@md.rakibul.islam__"
+      },
+      {
+        "kind": "telegram",
+        "label": "Telegram",
+        "url": "https://t.me/md_rakibul_islam_bd"
+      },
+      {
+        "kind": "pinterest",
+        "label": "Pinterest",
+        "url": "https://pin.it/md_rakibul_islam_bd"
+      },
+      {
+        "kind": "tiktok",
+        "label": "TikTok",
+        "url": "https://www.tiktok.com/@md.rakibul.islam__"
+      }
     ]
   },
   "apps": [
@@ -40,9 +68,12 @@
         "✨ এ ছাড়াও আরও 100+ ফিচার'স আছে , যা পছন্দমতো অন অফ করতে পারবেন ✨"
       ],
       "links": [
-        { "label": "ডাউনলোড", "url": "https://drive.google.com/drive/folders/1wRfBgUOGEyyWxucVunXf4zLqxu5SZ3dC" }
+        {
+          "label": "ডাউনলোড",
+          "url": "https://drive.google.com/drive/folders/1wRfBgUOGEyyWxucVunXf4zLqxu5SZ3dC"
+        }
       ],
-      "icon": ""
+      "icon": "data:image/jpeg;base64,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"
     }
   ]
 }
