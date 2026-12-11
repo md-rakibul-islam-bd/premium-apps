@@ -1,0 +1,48 @@
+{
+  "settings": {
+    "tagline": "আমার সেরা অ্যাপের সংগ্রহ। বেছে নিন, বিস্তারিত দেখুন, তারপর সরাসরি ডাউনলোড করুন।",
+    "announce": "—⚡ শুধুই প্রিমিয়াম অ্যাপস এখানে — যে'কোনো প্রয়োজনে নিচের কন্টাক্ট বাটন ব্যবহার করুন ⚡—",
+    "demo": false,
+    "contacts": [
+      { "kind": "gmail", "label": "Gmail", "url": "premium.apps.byrakib@gmail.com" },
+      { "kind": "github", "label": "GitHub", "url": "https://github.com/md-rakibul-islam-bd" },
+      { "kind": "instagram", "label": "Instagram", "url": "https://www.instagram.com/md.rakibul.islam__" },
+      { "kind": "gmail", "label": "Threads", "url": "https://www.threads.com/@md.rakibul.islam__" },
+      { "kind": "telegram", "label": "Telegram", "url": "https://t.me/md_rakibul_islam_bd" },
+      { "kind": "pinterest", "label": "Pinterest", "url": "https://pin.it/md_rakibul_islam_bd" },
+      { "kind": "gmail", "label": "TikTok", "url": "https://www.tiktok.com/@md.rakibul.islam__" }
+    ]
+  },
+  "apps": [
+    {
+      "id": "youtube-prem-um",
+      "name": "YT Premΐum ♔",
+      "dev": "Premΐum Helper ♔ অবশ্যয় ইনস্টল করবেন তাছাড়া কাজ করবে না। 😴",
+      "cat": "Video, Streaming",
+      "ver": "21.13.164 😉",
+      "size": "105 MB",
+      "android": "Android 8.0+",
+      "updated": "2026-12-08",
+      "downloads": 0,
+      "rating": 4.5,
+      "type": "premium",
+      "featured": true,
+      "desc": "✨  YT Premΐum ♔ হলো মূল YouTube অ্যাপের ওপর ভিত্তি করে তৈরি একটি মডিফাইড ভার্সন, যা সাধারণ অ্যাপের তুলনায় বেশি কাস্টমাইজেশন, বাড়তি সুবিধা ও সহজ নিয়ন্ত্রণের অভিজ্ঞতা দেয়।",
+      "changes": [
+        "🚫 No Ads — একদম অ্যাড-ফ্রি ভিডিও দেখার সুবিধা।",
+        "🎵 Background Play — স্ক্রিন অফ বা অন্য অ্যাপে গেলেও প্লে হয়।",
+        "⏭️ SponsorBlock — স্পন্সর ও অপ্রয়োজনীয় অংশ অটো স্কিপ।",
+        "👎 Dislike Counter — ভিডিওর Dislike সংখ্যা দেখার সুযোগ।",
+        "⚡ Speed Booster — স্ক্রিনে চেপে ধরেই স্পিড বাড়ানো যায়।",
+        "👁️ Hide Watched Videos — দেখা ভিডিও ফিড থেকে হাইড করা।",
+        "📌 Overlay Buttons — প্লেয়ারে কাস্টম শর্টকাট বাটন যুক্ত করা।",
+        "⚙️ Full Customization — বাটন, ফিড ও লেআউট নিজের মতো সাজানো।",
+        "✨ এ ছাড়াও আরও 100+ ফিচার'স আছে , যা পছন্দমতো অন অফ করতে পারবেন ✨"
+      ],
+      "links": [
+        { "label": "ডাউনলোড", "url": "https://drive.google.com/drive/folders/1wRfBgUOGEyyWxucVunXf4zLqxu5SZ3dC" }
+      ],
+      "icon": ""
+    }
+  ]
+}
