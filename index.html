@@ -16,7 +16,7 @@ img{max-width:100%}
 /* Concept: a dark royal storefront. Violet-ink ground, one accent (gold by default, viewer can switch), crown-led serif name, glass cards. */
 :root {
   --bg: #0a0912; --surface: #161328; --surface2: #1e1a37; --line: rgba(255,255,255,.1); --line2: rgba(255,255,255,.2);
-  --fg: #f3efff; --muted: #a8a2c6;
+  --fg: #f3efff; --muted: #a8a2c6; --bar-bg: rgba(10,9,18,.82); --abar-bg: rgba(22,19,40,.95); --orb-op: 1;
   --a1: #f6cf72; --a2: #c8892a; --a-fg: #241606; --a-soft: rgba(246,207,114,.14);
   --ruby: #ff6b86; --ruby-soft: rgba(255,107,134,.15); --jade: #52e3b4; --jade-soft: rgba(82,227,180,.13);
   --font-body: "Hind Siliguri", "Noto Sans Bengali", system-ui, sans-serif;
@@ -28,6 +28,18 @@ img{max-width:100%}
 :root[data-accent="ruby"] { --a1: #ff9cae; --a2: #d62a50; --a-fg: #2b0712; --a-soft: rgba(255,156,174,.15); }
 :root[data-accent="emerald"] { --a1: #72f2c8; --a2: #0e9a70; --a-fg: #03251b; --a-soft: rgba(114,242,200,.14); }
 :root[data-accent="sapphire"] { --a1: #94c6ff; --a2: #3a6fe0; --a-fg: #061634; --a-soft: rgba(148,198,255,.15); }
+:root[data-theme="light"] {
+  --bg: #f6f3ff; --surface: #ffffff; --surface2: #efe8ff; --line: rgba(26,14,54,.1); --line2: rgba(26,14,54,.18);
+  --fg: #1c1430; --muted: #655d82; --bar-bg: rgba(255,255,255,.8); --abar-bg: rgba(255,255,255,.92); --orb-op: .5;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #f6f3ff; --surface: #ffffff; --surface2: #efe8ff; --line: rgba(26,14,54,.1); --line2: rgba(26,14,54,.18);
+    --fg: #1c1430; --muted: #655d82; --bar-bg: rgba(255,255,255,.8); --abar-bg: rgba(255,255,255,.92); --orb-op: .5;
+    color-scheme: light;
+  }
+}
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
@@ -44,10 +56,15 @@ button { cursor: pointer; }
 .wrap { max-width: 1120px; margin: 0 auto; }
 
 .orbs { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
-.orbs i { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .5; }
+.orbs i { position: absolute; border-radius: 50%; filter: blur(90px); opacity: calc(.5 * var(--orb-op, 1)); }
 .orbs i:nth-child(1) { width: 46vw; height: 46vw; left: -12vw; top: -10vw; background: #4b2bb0; animation: drift 22s ease-in-out infinite alternate; }
-.orbs i:nth-child(2) { width: 38vw; height: 38vw; right: -10vw; top: 22vh; background: #8a1c4a; opacity: .38; animation: drift 28s ease-in-out infinite alternate-reverse; }
-.orbs i:nth-child(3) { width: 34vw; height: 34vw; left: 25vw; bottom: -14vw; background: var(--a2); opacity: .22; animation: drift 25s ease-in-out infinite alternate; }
+.orbs i:nth-child(2) { width: 38vw; height: 38vw; right: -10vw; top: 22vh; background: #8a1c4a; opacity: calc(.38 * var(--orb-op, 1)); animation: drift 28s ease-in-out infinite alternate-reverse; }
+.orbs i:nth-child(3) { width: 34vw; height: 34vw; left: 25vw; bottom: -14vw; background: var(--a2); opacity: calc(.22 * var(--orb-op, 1)); animation: drift 25s ease-in-out infinite alternate; }
+.orbs i.ic { border-radius: 30%; filter: blur(46px); opacity: calc(.3 * var(--orb-op, 1)); }
+.orbs i:nth-child(4) { width: 15vw; height: 15vw; left: 8vw; top: 14vh; background: linear-gradient(145deg, var(--a1), var(--a2)); animation: drift 18s ease-in-out infinite alternate; }
+.orbs i:nth-child(5) { width: 13vw; height: 13vw; right: 10vw; top: 52vh; background: linear-gradient(145deg, var(--ruby), #8a1c4a); animation: drift 24s ease-in-out infinite alternate-reverse; }
+.orbs i:nth-child(6) { width: 16vw; height: 16vw; left: 40vw; top: -4vh; background: linear-gradient(145deg, var(--jade), #0e9a70); animation: drift 20s ease-in-out infinite alternate; }
+.orbs i:nth-child(7) { width: 12vw; height: 12vw; right: 18vw; bottom: 6vh; background: linear-gradient(145deg, #94c6ff, #3a6fe0); animation: drift 26s ease-in-out infinite alternate-reverse; }
 @keyframes drift { to { transform: translate3d(6vw, 5vh, 0) scale(1.12); } }
 header, main, footer, .ticker { position: relative; z-index: 1; }
 
@@ -57,7 +74,7 @@ header, main, footer, .ticker { position: relative; z-index: 1; }
 .tick-track span { padding-right: 3rem; }
 @keyframes tick { to { transform: translateX(-50%); } }
 
-.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; background: rgba(10,9,18,.82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); padding-block: 10px; }
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; background: var(--bar-bg); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); padding-block: 10px; }
 .bar-in { max-width: 1120px; margin: 0 auto; display: flex; align-items: center; gap: 10px 16px; flex-wrap: wrap; }
 .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; flex: 1 1 100%; min-width: 0; font-family: var(--font-display); font-weight: 800; font-size: .98rem; }
 @media (min-width: 900px) { .logo { flex: 1 1 320px; } }
@@ -104,7 +121,7 @@ header, main, footer, .ticker { position: relative; z-index: 1; }
 .pick-top { display: flex; gap: 12px; align-items: center; min-width: 0; }
 .pick-top strong { display: block; font-size: 1.1rem; overflow-wrap: anywhere; }
 .pick-top small { color: var(--muted); }
-.pick p { margin: 0; color: #d6d0ee; font-size: .93rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.pick p { margin: 0; color: var(--muted); font-size: .93rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .pick-foot { margin-top: auto; display: flex; gap: 8px; }
 
 .tools { display: flex; flex-direction: column; gap: 12px; margin-bottom: 14px; }
@@ -132,7 +149,7 @@ header, main, footer, .ticker { position: relative; z-index: 1; }
 .fav[aria-pressed="true"] { color: var(--ruby); border-color: var(--ruby); background: var(--ruby-soft); }
 .icon { flex: none; width: 56px; height: 56px; border-radius: 16px; object-fit: cover; display: grid; place-items: center; font-family: var(--font-ui); font-weight: 700; font-size: 1.5rem; color: #fff; background: linear-gradient(145deg, hsl(var(--h), 72%, 56%), hsl(calc(var(--h) + 40), 66%, 32%)); box-shadow: 0 8px 20px -8px hsl(var(--h), 80%, 50%); }
 .icon.lg { width: 72px; height: 72px; font-size: 2rem; border-radius: 20px; }
-.desc { margin: 0; color: #cfc9e8; font-size: .92rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.desc { margin: 0; color: var(--muted); font-size: .92rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .badge { font-family: var(--font-ui); font-size: .68rem; font-weight: 700; letter-spacing: .08em; padding: 3px 9px; border-radius: 6px; }
 .badge.gold { background: var(--a-soft); color: var(--a1); }
@@ -193,7 +210,7 @@ footer { margin-top: 44px; padding-top: 22px; border-top: 1px solid var(--line);
 .info dt { font-size: .74rem; color: var(--muted); }
 .info dd { margin: 0; font-weight: 600; font-family: var(--font-ui); overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
 .sheet h3 { margin: 20px 0 8px; font-family: var(--font-ui); font-size: .76rem; letter-spacing: .14em; text-transform: uppercase; color: var(--a1); }
-.sheet ul { margin: 0; padding-left: 1.2rem; color: #d6d0ee; }
+.sheet ul { margin: 0; padding-left: 1.2rem; color: var(--muted); }
 .dls { display: grid; gap: 8px; margin-top: 8px; }
 .dls .btn { height: 48px; justify-content: space-between; }
 .sh-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
@@ -210,7 +227,7 @@ footer { margin-top: 44px; padding-top: 22px; border-top: 1px solid var(--line);
 .iconrow { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 
 .fab { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 70; height: 46px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--a1); background: var(--surface2); font-weight: 700; box-shadow: 0 10px 30px -8px #000; }
-.abar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 70; background: rgba(22,19,40,.95); backdrop-filter: blur(12px); border-top: 1px solid var(--a1); padding: 10px max(16px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+.abar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 70; background: var(--abar-bg); backdrop-filter: blur(12px); border-top: 1px solid var(--a1); padding: 10px max(16px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
 .abar-in { max-width: 1120px; margin: 0 auto; display: flex; gap: 8px; overflow-x: auto; align-items: center; }
 .abar .btn { flex: none; }
 .abar .lab { flex: none; font-size: .8rem; color: var(--a1); font-weight: 700; margin-right: 4px; }
@@ -312,12 +329,13 @@ function heroInner() {
 }
 /* ---------- shell ---------- */
 $("root").innerHTML =
-  '<div class="orbs" aria-hidden="true"><i></i><i></i><i></i></div>' +
+  '<div class="orbs" aria-hidden="true"><i></i><i></i><i></i><i class="ic"></i><i class="ic"></i><i class="ic"></i><i class="ic"></i></div>' +
   '<div class="ticker" id="ticker" hidden></div>' +
   '<header class="bar"><div class="bar-in">' +
     '<a class="logo" href="#top" aria-label="' + esc(NAME1 + " " + NAME2) + '"><img class="logo-img" src="' + LOGO_IMG + '" alt=""><span class="lname" id="lname"></span></a>' +
     '<div class="search"><label class="sr" for="q">অ্যাপ খুঁজুন</label><input id="q" type="search" placeholder="অ্যাপ খুঁজুন  ( / )" autocomplete="off"></div>' +
-    '<div class="acts"><button class="pill" id="favBtn" type="button" aria-pressed="false" aria-label="পছন্দের অ্যাপ">♥ <span id="favN">0</span></button>' +
+    '<div class="acts"><button class="pill" id="themeBtn" type="button" aria-label="থিম বদলান"></button>' +
+    '<button class="pill" id="favBtn" type="button" aria-pressed="false" aria-label="পছন্দের অ্যাপ">♥ <span id="favN">0</span></button>' +
     '<div class="accents" id="accents" role="group" aria-label="রং বেছে নিন"></div></div>' +
   '</div></header>' +
   '<main id="top" class="wrap">' +
@@ -450,6 +468,16 @@ function renderAccents() {
   $("accents").innerHTML = a.map(function (x) { return '<button class="dot" type="button" data-accent="' + x[0] + '" style="--c1:' + x[1] + ";--c2:" + x[2] + '" aria-pressed="' + (cur === x[0]) + '" aria-label="' + x[0] + ' রং"></button>'; }).join("");
 }
 function renderFavBtn() { $("favN").textContent = nf.format(favs.size); $("favBtn").setAttribute("aria-pressed", String(ui.fav)); }
+var THEME_LABELS = { auto: "🌓 অটো", light: "☀️ লাইট", dark: "🌙 ডার্ক" };
+function applyTheme(pref) {
+  if (pref === "light" || pref === "dark") document.documentElement.dataset.theme = pref;
+  else delete document.documentElement.dataset.theme;
+}
+function renderThemeBtn() {
+  var b = $("themeBtn"); if (!b) return;
+  b.textContent = THEME_LABELS[themePref] || THEME_LABELS.auto;
+  b.setAttribute("aria-label", "থিম বদলান (এখন: " + (THEME_LABELS[themePref] || THEME_LABELS.auto) + ")");
+}
 function renderAdmin() {
   var box = $("adminbox");
   if (!canAdmin) { box.innerHTML = '<button class="fab" type="button" data-act="login" aria-label="অ্যাডমিন লগইন">⚙</button>'; return; }
@@ -708,6 +736,10 @@ document.addEventListener("input", function (e) {
   else if (e.target.id === "f-name") drawIconPrev();
 });
 $("favBtn").addEventListener("click", function () { ui.fav = !ui.fav; renderFavBtn(); renderGrid(); });
+$("themeBtn").addEventListener("click", function () {
+  themePref = themePref === "auto" ? "light" : themePref === "light" ? "dark" : "auto";
+  lsSet("pa-theme", themePref); applyTheme(themePref); renderThemeBtn();
+});
 $("viewBtn").addEventListener("click", function () { ui.view = ui.view === "list" ? "grid" : "list"; lsSet("pa-view", ui.view); renderGrid(); });
 document.addEventListener("keydown", function (e) {
   if (e.key === "Escape" && !$("ov").hidden) hideSheet();
@@ -751,6 +783,7 @@ document.addEventListener("click", function (e) {
 
 /* ---------- start ---------- */
 var savedAccent = lsGet("pa-accent", "gold"); if (savedAccent !== "gold") document.documentElement.dataset.accent = savedAccent;
+var themePref = lsGet("pa-theme", "auto"); applyTheme(themePref); renderThemeBtn();
 ui.view = lsGet("pa-view", "grid") === "list" ? "list" : "grid";
 renderAccents(); renderAll(); syncHash(); refit();
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(refit);
