@@ -39,6 +39,16 @@
         "kind": "tiktok",
         "label": "TikTok",
         "url": "https://www.tiktok.com/@md.rakibul.islam__"
+      },
+      {
+        "kind": "link",
+        "label": "YouTube",
+        "url": "https://www.youtube.com/@md.rakibul.islam__bd"
+      },
+      {
+        "kind": "link",
+        "label": "YouTube",
+        "url": "https://www.youtube.com/@PremiumApps_by_Rakib"
       }
     ]
   },
