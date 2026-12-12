@@ -197,6 +197,13 @@ footer { margin-top: 44px; padding-top: 22px; border-top: 1px solid var(--line);
 .ctb:hover .ctico, .ctb:active .ctico { transform: rotate(-8deg) scale(1.12); }
 .ctico svg { width: 24px; height: 24px; filter: drop-shadow(0 1px 1px rgba(0,0,0,.25)); }
 .sign { font-family: var(--font-display); overflow-wrap: anywhere; }
+.help-cta { margin: 20px auto 0; padding: 0 22px; box-shadow: 0 10px 28px -10px var(--a2); }
+.vwrap { position: relative; width: 100%; aspect-ratio: 16/9; border-radius: 14px; overflow: hidden; background: #000; }
+.vwrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.novid { padding: 28px 16px; text-align: center; color: var(--muted); background: var(--surface2); border: 1px dashed var(--line2); border-radius: 14px; }
+.steps { margin: 10px 0 0; padding-left: 1.3rem; color: var(--fg); display: flex; flex-direction: column; gap: 8px; }
+.steps li { padding-left: 4px; }
+.note { margin-top: 14px; color: var(--muted); font-size: .88rem; }
 
 .overlay { position: fixed; inset: 0; z-index: 80; background: rgba(5,4,12,.72); backdrop-filter: blur(4px); display: flex; align-items: flex-end; justify-content: center; }
 .sheet { width: 100%; max-width: 660px; max-height: 92%; overflow-y: auto; background: var(--surface); border: 1px solid var(--line2); border-radius: 22px 22px 0 0; padding: 20px 20px calc(24px + env(safe-area-inset-bottom, 0px)); }
@@ -289,6 +296,11 @@ function normApp(r) {
 }
 var EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 function isEmail(u) { return !/^https?:\/\//i.test(u) && EMAIL_RE.test(u); }
+function ytEmbed(url) {
+  if (!url) return "";
+  var m = /(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([a-zA-Z0-9_-]{6,})/.exec(url);
+  return m ? "https://www.youtube.com/embed/" + m[1] : "";
+}
 function kindOf(label, url) {
   var t = (label + " " + url).toLowerCase();
   if (isEmail(url) || t.indexOf("gmail") >= 0) return "gmail";
@@ -309,7 +321,7 @@ function normData(d) {
   d = d || {}; var s = d.settings || {}; var seen = {};
   var apps = (Array.isArray(d.apps) ? d.apps : []).map(normApp).filter(function (a) { return a.name; });
   apps.forEach(function (a) { var b = a.id, n = 2; while (seen[a.id]) a.id = b + "-" + n++; seen[a.id] = 1; });
-  return { settings: { tagline: S(s.tagline, 200), announce: S(s.announce, 300), demo: !!s.demo, contacts: (Array.isArray(s.contacts) ? s.contacts : []).map(normContact).filter(Boolean).slice(0, 10) }, apps: apps };
+  return { settings: { tagline: S(s.tagline, 200), announce: S(s.announce, 300), demo: !!s.demo, tutorial: S(s.tutorial, 300), contacts: (Array.isArray(s.contacts) ? s.contacts : []).map(normContact).filter(Boolean).slice(0, 10) }, apps: apps };
 }
 
 function lsGetToken() { try { return localStorage.getItem(TOKEN_KEY) || ""; } catch (e) { return ""; } }
@@ -340,7 +352,9 @@ $("root").innerHTML =
   '</div></header>' +
   '<main id="top" class="wrap">' +
     '<section class="hero"><h1 class="name" aria-label="' + esc(NAME1 + " " + NAME2) + '"><a class="rbl" id="rbl"><span class="rb" id="rb">' + heroInner() + '</span></a></h1>' +
-    '<p class="tag" id="tagline"></p><ul class="facts" id="facts"></ul><div id="ownernote"></div></section>' +
+    '<p class="tag" id="tagline"></p><ul class="facts" id="facts"></ul>' +
+    '<button class="btn pri help-cta" type="button" data-act="help">▶ কিভাবে ডাউনলোড ও ইনস্টল করবেন দেখুন</button>' +
+    '<div id="ownernote"></div></section>' +
     '<section id="picksec" hidden><div class="sec-h"><h2><small>Editor\'s Choice</small>সম্পাদকের বাছাই</h2><div class="nav"><button type="button" data-pick="-1" aria-label="আগেরটি">‹</button><button type="button" data-pick="1" aria-label="পরেরটি">›</button></div></div><div class="picks" id="picks"></div></section>' +
     '<section><div class="sec-h"><h2><small>Collection</small>সব অ্যাপ</h2></div>' +
     '<div class="tools"><div class="tabs" id="tabs" role="group" aria-label="ক্যাটাগরি"></div>' +
@@ -572,6 +586,7 @@ function openSettings() {
   showSheet('<div class="sh-head"><div><h2 id="sheetTitle">সাইট সেটিং</h2><p>পেজের লেখা আর যোগাযোগের লিংক</p></div><button class="x" type="button" data-close="1" aria-label="বন্ধ করুন">×</button></div>' +
     '<form id="sf" novalidate>' + fld("s-tag", "ট্যাগলাইন", s.tagline, "text", "autofocus maxlength=200") + fld("s-ann", "ঘোষণা (উপরের চলমান লেখা, খালি রাখলে বন্ধ)", s.announce, "text", "maxlength=300") +
     '<div class="fld"><label for="s-con">যোগাযোগের লিংক (প্রতি লাইনে একটি)</label><textarea id="s-con" placeholder="Telegram | https://t.me/...">' + esc(s.contacts.map(function (l) { return l.label + " | " + l.url; }).join("\n")) + '</textarea><small>ফরম্যাট: নাম | https://লিংক। Gmail হলে লিংকের জায়গায় ইমেইল ঠিকানা দিন।</small></div>' +
+    fld("s-tut", "টিউটোরিয়াল ভিডিও লিংক (YouTube, না থাকলে খালি রাখুন)", s.tutorial || "", "url", "maxlength=300 placeholder=https://youtu.be/...") +
     '<p class="err" id="ferr" role="alert"></p><div class="sh-actions"><button class="btn pri" type="submit">সংরক্ষণ</button><button class="btn danger" type="button" data-act="clear-demo">সব নমুনা অ্যাপ মুছুন</button><button class="btn" type="button" data-close="1">বাতিল</button></div></form>', "settings");
 }
 function saveSettings() {
@@ -579,8 +594,24 @@ function saveSettings() {
   var contacts = [], bad = 0;
   raw.forEach(function (ln) { var p = ln.split("|"); if (p.length < 2) { bad++; return; } var url = p.slice(1).join("|").trim(); var cc = normContact({ label: p[0], url: url }); if (cc) contacts.push(cc); else bad++; });
   if (bad) { $("ferr").textContent = bad + "টি লাইন ঠিক নেই। ফরম্যাট: নাম | https://লিংক"; return; }
-  data.settings.tagline = S($("s-tag").value, 200); data.settings.announce = S($("s-ann").value, 300); data.settings.contacts = contacts;
+  var tut = S($("s-tut").value, 300);
+  if (tut && !ytEmbed(tut)) { $("ferr").textContent = "টিউটোরিয়াল লিংকটা সঠিক YouTube লিংক বলে মনে হচ্ছে না।"; return; }
+  data.settings.tagline = S($("s-tag").value, 200); data.settings.announce = S($("s-ann").value, 300); data.settings.contacts = contacts; data.settings.tutorial = tut;
   dirty = true; hideSheet(); renderAll(); toast("সেটিং খসড়ায় রাখা হয়েছে।");
+}
+function openHelp() {
+  var embed = ytEmbed(data.settings.tutorial);
+  showSheet('<div class="sh-head"><div><h2 id="sheetTitle">কিভাবে ডাউনলোড ও ইনস্টল করবেন</h2><p>ধাপে ধাপে গাইড</p></div><button class="x" type="button" data-close="1" aria-label="বন্ধ করুন">×</button></div>' +
+    (embed
+      ? '<div class="vwrap"><iframe src="' + esc(embed) + '" title="টিউটোরিয়াল ভিডিও" loading="lazy" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen></iframe></div>'
+      : '<div class="novid">📺 এখানে শীঘ্রই একটি টিউটোরিয়াল ভিডিও যুক্ত হবে।</div>') +
+    '<h3>ধাপে ধাপে</h3><ol class="steps">' +
+    '<li>যে অ্যাপটা দরকার সেটার কার্ডে চাপ দিয়ে <b>বিস্তারিত</b> দেখুন</li>' +
+    '<li><b>ডাউনলোড</b> বাটনে চাপ দিন — এটি Google Drive বা অন্য উৎসে নিয়ে যাবে</li>' +
+    '<li>সেখান থেকে <b>.apk</b> ফাইলটা ডাউনলোড করুন</li>' +
+    '<li>ফাইলটা খুললে ফোন "অজানা উৎস থেকে ইনস্টল করতে দিন" (Install from unknown sources) এই অনুমতি চাইতে পারে — সেটায় রাজি হোন</li>' +
+    '<li>ইনস্টল শেষ হলে অ্যাপ খুলুন এবং ব্যবহার শুরু করুন</li>' +
+    "</ol><p class=\"note\">⚠️ ডাউনলোড করার আগে সবসময় ফাইলের উৎস যাচাই করে নিন, নিজ দায়িত্বে ইনস্টল করুন।</p>", "help");
 }
 
 /* ---------- GitHub admin (login / publish / icon / backup) ---------- */
@@ -712,6 +743,7 @@ document.addEventListener("click", function (e) {
     else if (a === "admin-off") { admin = false; renderAdmin(); renderGrid(); }
     else if (a === "new") openEditor(null);
     else if (a === "settings") openSettings();
+    else if (a === "help") openHelp();
     else if (a === "publish") doPublish(t);
     else if (a === "import") $("imp").click();
     else if (a === "backup") doBackup();
