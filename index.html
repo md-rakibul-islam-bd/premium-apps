@@ -55,6 +55,9 @@ button { cursor: pointer; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .wrap { max-width: 1120px; margin: 0 auto; }
 
+.petals { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
+.petals span { position: absolute; top: -10%; opacity: .82; filter: drop-shadow(0 2px 3px rgba(0,0,0,.22)); animation-name: fall; animation-timing-function: linear; animation-iteration-count: infinite; }
+@keyframes fall { 0% { transform: translateY(-10vh) translateX(0) rotate(0deg); } 50% { transform: translateY(52vh) translateX(var(--drift, 20px)) rotate(170deg); } 100% { transform: translateY(112vh) translateX(0) rotate(360deg); } }
 .orbs { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
 .orbs i { position: absolute; border-radius: 50%; filter: blur(90px); opacity: calc(.5 * var(--orb-op, 1)); }
 .orbs i:nth-child(1) { width: 46vw; height: 46vw; left: -12vw; top: -10vw; background: #4b2bb0; animation: drift 22s ease-in-out infinite alternate; }
@@ -110,6 +113,14 @@ header, main, footer, .ticker { position: relative; z-index: 1; }
 .facts b { color: var(--a1); font-size: 1.2rem; margin-right: 6px; }
 .ownernote { margin: 18px auto 0; max-width: 62ch; padding: 10px 14px; border: 1px dashed var(--a1); border-radius: 12px; background: var(--a-soft); font-size: .9rem; text-align: left; }
 .ownernote button { margin-top: 6px; }
+.trust { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.trust li { font-size: .82rem; font-weight: 600; padding: 6px 13px; border-radius: 999px; background: var(--surface2); border: 1px solid var(--line2); color: var(--muted); display: inline-flex; align-items: center; gap: 6px; }
+.feat { margin: 36px 0 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 22px; border-radius: 20px; background: linear-gradient(150deg, var(--a-soft), var(--surface2) 65%); border: 1px solid var(--line2); }
+.feat div { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; }
+.feat .fi { font-size: 1.6rem; }
+.feat b { font-size: .92rem; }
+.feat span { font-size: .78rem; color: var(--muted); }
+@media (min-width: 560px) { .feat { grid-template-columns: repeat(4, 1fr); } }
 
 .sec-h { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 30px 0 12px; }
 .sec-h h2 { margin: 0; font-family: var(--font-display); font-size: 1.35rem; }
@@ -136,28 +147,36 @@ header, main, footer, .ticker { position: relative; z-index: 1; }
 .ctl select { height: 36px; border-radius: 10px; border: 1px solid var(--line2); background: var(--surface); padding: 0 10px; }
 .count { color: var(--muted); font-size: .88rem; margin: 0 0 12px; }
 
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(268px, 1fr)); gap: 14px; }
-.card { min-width: 0; display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 18px; border: 1px solid var(--line); background: linear-gradient(180deg, var(--surface2), var(--surface)); transition: border-color .2s, transform .2s, box-shadow .2s; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); gap: 14px; }
+.card { position: relative; min-width: 0; display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 18px; border: 1px solid var(--line); background: linear-gradient(180deg, var(--surface2), var(--surface)); transition: border-color .2s, transform .2s, box-shadow .2s; }
 .card:hover { border-color: var(--a1); transform: translateY(-2px); box-shadow: 0 14px 34px -18px var(--a1); }
-.card-body { display: grid; gap: 10px; min-width: 0; }
-.card-top { display: flex; align-items: center; gap: 8px; min-width: 0; }
-.open { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; background: none; border: 0; padding: 0; text-align: left; }
+.card-body { display: grid; gap: 10px; min-width: 0; justify-items: center; text-align: center; }
+.card-top { display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 0; }
+.open { flex: 1; min-width: 0; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 10px; background: none; border: 0; padding: 0; text-align: center; }
 .ct { min-width: 0; }
 .ct strong { display: block; line-height: 1.25; overflow-wrap: anywhere; }
 .ct small { display: block; color: var(--muted); overflow-wrap: anywhere; }
-.fav { flex: none; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: var(--muted); font-size: 1.05rem; }
+.fav { position: absolute; top: 10px; right: 10px; z-index: 2; flex: none; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line2); background: var(--surface); color: var(--muted); font-size: 1rem; }
 .fav[aria-pressed="true"] { color: var(--ruby); border-color: var(--ruby); background: var(--ruby-soft); }
 .icon { flex: none; width: 56px; height: 56px; border-radius: 16px; object-fit: cover; display: grid; place-items: center; font-family: var(--font-ui); font-weight: 700; font-size: 1.5rem; color: #fff; background: linear-gradient(145deg, hsl(var(--h), 72%, 56%), hsl(calc(var(--h) + 40), 66%, 32%)); box-shadow: 0 8px 20px -8px hsl(var(--h), 80%, 50%); }
-.icon.lg { width: 72px; height: 72px; font-size: 2rem; border-radius: 20px; }
-.desc { margin: 0; color: var(--muted); font-size: .92rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.tags { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.icon.lg { width: 80px; height: 80px; font-size: 2.1rem; border-radius: 22px; }
+.icwrap { position: relative; display: inline-block; }
+.badge-corner { position: absolute; top: -6px; font-family: var(--font-ui); font-size: .6rem; font-weight: 800; letter-spacing: .03em; padding: 3px 7px; border-radius: 7px; line-height: 1.3; box-shadow: 0 4px 12px -3px rgba(0,0,0,.45); white-space: nowrap; }
+.badge-corner.tr { right: -10px; }
+.badge-corner.tl { left: -10px; }
+.badge-corner.gold { background: linear-gradient(135deg, var(--a1), var(--a2)); color: var(--a-fg); }
+.badge-corner.ruby { background: linear-gradient(135deg, var(--ruby), #8a1c4a); color: #fff; }
+.badge-corner.jade { background: linear-gradient(135deg, var(--jade), #0e9a70); color: #06281d; }
+.badge-corner.new { background: #fff; color: #1a1030; }
+.desc { margin: 0; color: var(--muted); font-size: .88rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: center; }
 .badge { font-family: var(--font-ui); font-size: .68rem; font-weight: 700; letter-spacing: .08em; padding: 3px 9px; border-radius: 6px; }
 .badge.gold { background: var(--a-soft); color: var(--a1); }
 .badge.ruby { background: var(--ruby-soft); color: var(--ruby); }
 .badge.jade { background: var(--jade-soft); color: var(--jade); }
 .badge.new { background: #fff; color: #1a1030; }
 .chip { font-size: .78rem; color: var(--muted); padding: 2px 8px; border: 1px solid var(--line); border-radius: 6px; }
-.meta { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: .82rem; color: var(--muted); font-family: var(--font-ui); font-variant-numeric: tabular-nums; }
+.meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; font-size: .82rem; color: var(--muted); font-family: var(--font-ui); font-variant-numeric: tabular-nums; }
 .meta .star { color: var(--a1); font-weight: 700; }
 .card-foot { margin-top: auto; display: flex; gap: 8px; flex-wrap: wrap; }
 .btn { height: 42px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--line2); background: var(--surface2); text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-weight: 600; white-space: nowrap; }
@@ -183,13 +202,26 @@ header, main, footer, .ticker { position: relative; z-index: 1; }
 @media (min-width: 760px) {
   .grid.list { grid-template-columns: 1fr; }
   .grid.list .card { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.5fr) auto; align-items: center; }
+  .grid.list .card-top, .grid.list .open { flex-direction: row; text-align: left; }
+  .grid.list .ct, .grid.list .ct strong, .grid.list .ct small { text-align: left; }
+  .grid.list .card-body { justify-items: start; text-align: left; }
+  .grid.list .meta, .grid.list .tags { justify-content: flex-start; }
   .grid.list .card-foot { margin: 0; flex-wrap: nowrap; }
   .grid.list .desc { -webkit-line-clamp: 3; }
 }
 
-footer { margin-top: 44px; padding-top: 22px; border-top: 1px solid var(--line); color: var(--muted); font-size: .88rem; }
+footer { margin-top: 44px; padding-top: 28px; border-top: 1px solid var(--line); color: var(--muted); font-size: .88rem; }
 .ct-h { margin: 0 0 12px; font-family: var(--font-ui); font-size: .76rem; letter-spacing: .14em; text-transform: uppercase; color: var(--a1); }
-.ctrow { display: flex; gap: 10px; overflow-x: auto; padding: 6px 2px 12px; margin-bottom: 8px; scroll-snap-type: x proximity; scrollbar-width: none; }
+.foot-grid { display: grid; grid-template-columns: 1fr; gap: 26px; margin-bottom: 26px; }
+.foot-brand p { margin: 8px 0 0; max-width: 42ch; }
+.foot-col h3 { margin: 0 0 10px; font-size: .9rem; font-family: var(--font-ui); }
+.foot-col ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.foot-col button, .foot-col a { background: none; border: 0; padding: 0; color: var(--muted); font: inherit; text-align: left; cursor: pointer; text-decoration: none; }
+.foot-col button:hover, .foot-col a:hover { color: var(--a1); }
+.foot-legal { padding-top: 18px; border-top: 1px solid var(--line); font-size: .82rem; }
+.foot-legal p { margin: 0 0 8px; }
+@media (min-width: 620px) { .foot-grid { grid-template-columns: 1.3fr 1fr 1fr; } }
+.ctrow { display: flex; flex-wrap: wrap; gap: 10px; padding: 6px 2px 12px; margin-bottom: 8px; }
 .ctb { flex: none; scroll-snap-align: start; display: inline-flex; align-items: center; gap: 10px; padding: 6px 18px 6px 6px; border-radius: 999px; border: 1px solid var(--line2); background: linear-gradient(180deg, var(--surface2), var(--surface)); text-decoration: none; color: var(--fg); font: inherit; font-weight: 600; cursor: pointer; transition: transform .18s, box-shadow .2s, border-color .2s; -webkit-tap-highlight-color: transparent; }
 .ctb:hover { border-color: var(--c1); box-shadow: 0 10px 26px -12px var(--c1); transform: translateY(-2px); }
 .ctb:active { transform: scale(.93); }
@@ -253,8 +285,8 @@ footer { margin-top: 44px; padding-top: 22px; border-top: 1px solid var(--line);
    GitHub সেটিংস — আপলোড করার আগে এই তিনটি লাইন নিজের রিপোজিটরি অনুযায়ী
    বদলে দিন, নাহলে অ্যাডমিন লগইন/প্রকাশ কাজ করবে না।
    ===================================================================== */
-var GH_OWNER = "md-rakibul-islam-bd";
-var GH_REPO = "premium-apps";
+var GH_OWNER = "YOUR_GITHUB_USERNAME";   // যেমন: "md-rakibul-islam-bd"
+var GH_REPO = "YOUR_REPO_NAME";          // যেমন: "premium-apps"
 var GH_BRANCH = "main";
 var GH_DATA_PATH = "data.json";
 var TOKEN_KEY = "pa-gh-token";
@@ -339,6 +371,24 @@ function heroInner() {
   if (p.length === 2) return '<span class="rbt">' + esc(p[0]) + '</span><span class="emo">' + EMO + '</span><span class="rbt">' + esc(p[1]) + "</span>";
   return '<span class="rbt">' + esc(HERO_TXT) + "</span>";
 }
+/* ---------- falling petals ---------- */
+function renderPetals() {
+  if (reduce) return;
+  var wrap = document.createElement("div");
+  wrap.className = "petals"; wrap.setAttribute("aria-hidden", "true");
+  var em = ["🌸", "🌺", "🍃", "🌼", "🍁"], html = "", n = 16;
+  for (var i = 0; i < n; i++) {
+    var left = (Math.random() * 100).toFixed(1);
+    var dur = (11 + Math.random() * 12).toFixed(1);
+    var delay = (Math.random() * dur).toFixed(1);
+    var size = (14 + Math.random() * 14).toFixed(0);
+    var drift = Math.round(Math.random() * 60 - 30);
+    html += '<span style="left:' + left + '%;font-size:' + size + 'px;animation-duration:' + dur + 's;animation-delay:-' + delay + 's;--drift:' + drift + 'px">' + em[i % em.length] + "</span>";
+  }
+  wrap.innerHTML = html;
+  document.body.insertBefore(wrap, document.body.firstChild);
+}
+renderPetals();
 /* ---------- shell ---------- */
 $("root").innerHTML =
   '<div class="orbs" aria-hidden="true"><i></i><i></i><i></i><i class="ic"></i><i class="ic"></i><i class="ic"></i><i class="ic"></i></div>' +
@@ -352,7 +402,9 @@ $("root").innerHTML =
   '</div></header>' +
   '<main id="top" class="wrap">' +
     '<section class="hero"><h1 class="name" aria-label="' + esc(NAME1 + " " + NAME2) + '"><a class="rbl" id="rbl"><span class="rb" id="rb">' + heroInner() + '</span></a></h1>' +
-    '<p class="tag" id="tagline"></p><ul class="facts" id="facts"></ul>' +
+    '<p class="tag" id="tagline"></p>' +
+    '<ul class="trust"><li>✅ ১০০% নিরাপদ</li><li>⚡ দ্রুত ডাউনলোড</li><li>🆕 নিয়মিত আপডেট</li></ul>' +
+    '<ul class="facts" id="facts"></ul>' +
     '<button class="btn pri help-cta" type="button" data-act="help">▶ কিভাবে ডাউনলোড ও ইনস্টল করবেন দেখুন</button>' +
     '<div id="ownernote"></div></section>' +
     '<section id="picksec" hidden><div class="sec-h"><h2><small>Editor\'s Choice</small>সম্পাদকের বাছাই</h2><div class="nav"><button type="button" data-pick="-1" aria-label="আগেরটি">‹</button><button type="button" data-pick="1" aria-label="পরেরটি">›</button></div></div><div class="picks" id="picks"></div></section>' +
@@ -362,6 +414,12 @@ $("root").innerHTML =
     '<div class="ctl"><select id="sort" aria-label="সাজান"><option value="new">নতুন আপডেট</option><option value="pop">বেশি ডাউনলোড</option><option value="rate">রেটিং</option><option value="name">নাম (A-Z)</option></select>' +
     '<button class="seg" id="viewBtn" type="button" aria-label="দেখার ধরন বদলান">তালিকা</button></div></div></div>' +
     '<p class="count" id="count" aria-live="polite"></p><div class="grid" id="grid"></div></section>' +
+    '<div class="feat" aria-hidden="true">' +
+      '<div><span class="fi">🛡️</span><b>১০০% নিরাপদ</b><span>সব অ্যাপ যাচাই করা</span></div>' +
+      '<div><span class="fi">⚡</span><b>দ্রুত সার্ভার</b><span>সরাসরি দ্রুত ডাউনলোড</span></div>' +
+      '<div><span class="fi">🔄</span><b>নিয়মিত আপডেট</b><span>নতুন ভার্সন নিয়মিত যোগ হয়</span></div>' +
+      '<div><span class="fi">🆓</span><b>সম্পূর্ণ ফ্রি</b><span>রেজিস্ট্রেশন লাগে না</span></div>' +
+    '</div>' +
   '</main>' +
   '<footer class="wrap" id="foot"></footer>' +
   '<div id="adminbox"></div>' +
@@ -381,12 +439,15 @@ function dl(a, cls) {
   return '<button class="btn pri ' + (cls || "") + '" type="button" data-nolink="1">ডাউনলোড <span>' + esc(a.size) + "</span></button>";
 }
 function cardHtml(a) {
-  return '<article class="card"><div class="card-top"><button class="open" type="button" data-open="' + a.id + '" aria-label="' + esc(a.name) + ' বিস্তারিত">' + icon(a) +
-    '<span class="ct"><strong>' + esc(a.name) + "</strong><small>" + esc(a.dev) + '</small></span></button>' +
-    '<button class="fav" type="button" data-fav="' + a.id + '" aria-pressed="' + favs.has(a.id) + '" aria-label="পছন্দের তালিকায় রাখুন">♥</button></div>' +
-    '<div class="card-body"><p class="desc">' + esc(a.desc) + '</p><div class="tags">' + badge(a) + (isNew(a) ? '<span class="badge new">NEW</span>' : "") + '<span class="chip">' + esc(a.cat) + '</span></div>' +
-    '<div class="meta"><span>v' + esc(a.ver) + '</span><span class="star">★ ' + a.rating.toFixed(1) + "</span><span>" + cnum(a.downloads) + " ডাউনলোড</span></div></div>" +
-    '<div class="card-foot">' + dl(a) + '<button class="btn" type="button" data-open="' + a.id + '">বিস্তারিত</button>' +
+  var t = TYPES[a.type] || TYPES.original;
+  return '<article class="card">' +
+    '<button class="fav" type="button" data-fav="' + a.id + '" aria-pressed="' + favs.has(a.id) + '" aria-label="পছন্দের তালিকায় রাখুন">♥</button>' +
+    '<div class="card-top"><button class="open" type="button" data-open="' + a.id + '" aria-label="' + esc(a.name) + ' বিস্তারিত">' +
+    '<span class="icwrap">' + icon(a, "lg") + '<span class="badge-corner tr ' + t[1] + '">' + t[0] + "</span>" + (isNew(a) ? '<span class="badge-corner tl new">NEW</span>' : "") + "</span>" +
+    '<span class="ct"><strong>' + esc(a.name) + "</strong><small>" + esc(a.dev) + '</small></span></button></div>' +
+    '<div class="card-body"><p class="desc">' + esc(a.desc) + '</p>' +
+    '<div class="meta"><span class="star">★ ' + a.rating.toFixed(1) + "</span><span>⬇ " + cnum(a.downloads) + "</span></div></div>" +
+    '<div class="card-foot">' + dl(a) +
     (admin ? '<button class="btn sm" type="button" data-edit="' + a.id + '">সম্পাদনা</button>' : "") + "</div></article>";
 }
 function pickHtml(a) {
@@ -473,8 +534,23 @@ function ctHtml(c) {
 }
 function renderFoot() {
   var c = data.settings.contacts;
-  $("foot").innerHTML = (c.length ? '<h2 class="ct-h">যোগাযোগ</h2><div class="ctrow">' + c.map(ctHtml).join("") + "</div>" : "") +
-    '<p>ডাউনলোড করার আগে ফাইলের উৎস যাচাই করে নিন। অ্যাপ আপনার নিজের দায়িত্বে ইনস্টল করুন।</p><p class="sign">♔ ' + esc(NAME1) + " " + esc(NAME2) + "</p>";
+  var cats = []; data.apps.forEach(function (a) { if (cats.indexOf(a.cat) < 0) cats.push(a.cat); });
+  var catsHtml = cats.length ? cats.slice(0, 8).map(function (c2) { return '<li><button type="button" data-cat="' + esc(c2) + '">' + esc(c2) + "</button></li>"; }).join("") : '<li><span>এখনো কোনো ক্যাটাগরি নেই</span></li>';
+  $("foot").innerHTML =
+    '<div class="foot-grid">' +
+      '<div class="foot-brand"><p class="sign">♔ ' + esc(NAME1) + " " + esc(NAME2) + "</p>" +
+      (data.settings.tagline ? "<p>" + esc(data.settings.tagline) + "</p>" : "<p>আমার সেরা অ্যাপের সংগ্রহ — বেছে নিন, বিস্তারিত দেখুন, সরাসরি ডাউনলোড করুন।</p>") + "</div>" +
+      '<div class="foot-col"><h3>প্রয়োজনীয় লিংক</h3><ul>' +
+        '<li><button type="button" data-act="home">হোম</button></li>' +
+        '<li><button type="button" data-act="allapps">সব অ্যাপ</button></li>' +
+        '<li><button type="button" data-act="favlink">পছন্দের তালিকা</button></li>' +
+        '<li><button type="button" data-act="help">কিভাবে ব্যবহার করবেন</button></li>' +
+      "</ul></div>" +
+      '<div class="foot-col"><h3>ক্যাটাগরি</h3><ul>' + catsHtml + "</ul></div>" +
+    "</div>" +
+    (c.length ? '<h2 class="ct-h">যোগাযোগ</h2><div class="ctrow">' + c.map(ctHtml).join("") + "</div>" : "") +
+    '<div class="foot-legal"><p>⚠️ ডাউনলোড করার আগে সবসময় ফাইলের উৎস যাচাই করে নিন। যেকোনো অ্যাপ আপনার নিজের দায়িত্বে ইনস্টল করুন।</p>' +
+    "<p>© " + new Date().getFullYear() + " " + esc(NAME1) + " — সর্বস্বত্ব সংরক্ষিত।</p></div>";
 }
 function renderAccents() {
   var a = [["gold", "#f6cf72", "#c8892a"], ["ruby", "#ff9cae", "#d62a50"], ["emerald", "#72f2c8", "#0e9a70"], ["sapphire", "#94c6ff", "#3a6fe0"]];
@@ -744,6 +820,9 @@ document.addEventListener("click", function (e) {
     else if (a === "new") openEditor(null);
     else if (a === "settings") openSettings();
     else if (a === "help") openHelp();
+    else if (a === "home") { window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }); }
+    else if (a === "allapps") { ui.cat = "সব"; ui.type = "all"; ui.fav = false; ui.q = ""; $("q").value = ""; renderTabs(); renderGrid(); $("grid").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); }
+    else if (a === "favlink") { ui.fav = true; renderFavBtn(); renderGrid(); $("grid").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); }
     else if (a === "publish") doPublish(t);
     else if (a === "import") $("imp").click();
     else if (a === "backup") doBackup();
