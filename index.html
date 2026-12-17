@@ -86,14 +86,21 @@ header, main, footer, .ticker { position: relative; z-index: 1; }
 .lt { display: inline-block; padding-right: 3rem; }
 @keyframes lmove { to { transform: translateX(-50%); } }
 .crown { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-size: 1.2rem; color: var(--a-fg); background: linear-gradient(145deg, var(--a1), var(--a2)); box-shadow: 0 0 18px -2px var(--a1); }
-.search { flex: 1 1 260px; min-width: 0; max-width: 460px; }
-.search input { width: 100%; height: 42px; border-radius: 999px; border: 1px solid var(--line2); background: var(--surface); padding: 0 18px; }
+.utilrow { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 10px; width: 100%; }
+.search { min-width: 0; }
+.search input { width: 100%; height: 40px; border-radius: 999px; border: 1px solid var(--line2); background: var(--surface); padding: 0 16px; }
 .search input::placeholder { color: var(--muted); }
-.acts { display: flex; align-items: center; gap: 8px; }
-.pill { height: 42px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line2); background: var(--surface); display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+.acts { display: flex; align-items: center; gap: 4px; min-width: 0; overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none; }
+.acts::-webkit-scrollbar { display: none; }
+.pill { height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line2); background: var(--surface); display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
 .pill[aria-pressed="true"] { background: var(--a-soft); border-color: var(--a1); color: var(--a1); }
-.accents { display: flex; gap: 6px; padding: 0 6px; }
-.dot { width: 22px; height: 22px; border-radius: 50%; border: 2px solid transparent; padding: 0; background: linear-gradient(145deg, var(--c1), var(--c2)); }
+.ibtn { flex: none; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line2); background: var(--surface); color: var(--muted); font-size: .92rem; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
+.ibtn[aria-pressed="true"] { color: var(--ruby); border-color: var(--ruby); background: var(--ruby-soft); }
+.tswitch { flex: none; height: 32px; padding: 2px; border-radius: 999px; border: 1px solid var(--line2); background: var(--surface); display: inline-flex; align-items: center; gap: 0; }
+.tswitch button { height: 100%; padding: 0 7px; border-radius: 999px; border: 0; background: transparent; color: var(--muted); font-size: .78rem; line-height: 1; display: inline-flex; align-items: center; }
+.tswitch button[aria-pressed="true"] { background: linear-gradient(135deg, var(--a1), var(--a2)); color: var(--a-fg); box-shadow: 0 4px 12px -4px var(--a2); }
+.accents { display: flex; align-items: center; gap: 4px; padding: 4px; border-radius: 999px; border: 1px solid var(--line2); background: var(--surface); flex: none; }
+.dot { width: 18px; height: 18px; border-radius: 50%; border: 2px solid transparent; padding: 0; background: linear-gradient(145deg, var(--c1), var(--c2)); box-shadow: inset 0 0 0 1px rgba(255,255,255,.25); }
 .dot[aria-pressed="true"] { border-color: var(--fg); }
 
 .hero { position: relative; text-align: center; padding-block: 56px 28px; }
@@ -127,13 +134,22 @@ header, main, footer, .ticker { position: relative; z-index: 1; }
 .sec-h h2 small { font-family: var(--font-ui); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--a1); display: block; }
 .nav { display: flex; gap: 6px; }
 .nav button { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line2); background: var(--surface); }
-.picks { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; scrollbar-width: thin; }
-.pick { flex: 0 0 min(84vw, 340px); min-width: 0; scroll-snap-align: start; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 12px; border: 1px solid var(--line2); background: linear-gradient(160deg, hsla(var(--h), 70%, 45%, .34), var(--surface) 70%); }
-.pick-top { display: flex; gap: 12px; align-items: center; min-width: 0; }
-.pick-top strong { display: block; font-size: 1.1rem; overflow-wrap: anywhere; }
-.pick-top small { color: var(--muted); }
-.pick p { margin: 0; color: var(--muted); font-size: .93rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.picks { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 2px 2px 8px; scrollbar-width: thin; }
+.pick { flex: 0 0 min(86vw, 360px); min-width: 0; scroll-snap-align: start; position: relative; overflow: hidden; border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 10px; min-height: 230px; border: 1px solid var(--line2); color: #fff; background: linear-gradient(135deg, hsl(var(--h), 68%, 38%), hsl(calc(var(--h) + 34), 62%, 22%) 130%); box-shadow: 0 20px 40px -22px rgba(0,0,0,.55); }
+.pick-top2 { display: flex; }
+.pick-badge { display: inline-flex; align-items: center; gap: 5px; padding: 5px 12px; border-radius: 999px; font-size: .74rem; font-weight: 800; letter-spacing: .02em; background: rgba(255,255,255,.22); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.pick-icon { position: absolute; right: 18px; top: 18px; filter: drop-shadow(0 10px 18px rgba(0,0,0,.4)); }
+.pick-icon .icon { width: 84px; height: 84px; border-radius: 22px; border: 3px solid rgba(255,255,255,.35); }
+.pick-info { max-width: 66%; }
+.pick-title { display: block; font-family: var(--font-display); font-size: 1.26rem; line-height: 1.25; margin: 2px 0 6px; overflow-wrap: anywhere; }
+.pick-desc { margin: 0; font-size: .88rem; opacity: .88; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.pick-meta { display: flex; gap: 16px; margin-top: 10px; font-weight: 700; font-family: var(--font-ui); font-variant-numeric: tabular-nums; font-size: .88rem; }
 .pick-foot { margin-top: auto; display: flex; gap: 8px; }
+.pick-foot .ghost { background: rgba(255,255,255,.16); border-color: rgba(255,255,255,.32); color: #fff; }
+.pickdots { display: flex; justify-content: center; gap: 7px; margin-top: 14px; }
+.pickdots[hidden] { display: none; }
+.pickdot { width: 7px; height: 7px; padding: 0; border-radius: 999px; background: var(--line2); border: 0; transition: width .25s, background-color .25s; }
+.pickdot[aria-current="true"] { width: 22px; background: linear-gradient(90deg, var(--a1), var(--a2)); }
 
 .tools { display: flex; flex-direction: column; gap: 12px; margin-bottom: 14px; }
 .tabs, .segs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; min-width: 0; scrollbar-width: none; }
@@ -184,10 +200,10 @@ header, main, footer, .ticker { position: relative; z-index: 1; }
 .btn.pri span { opacity: .75; font-weight: 600; font-size: .85em; }
 .btn.sm { height: 34px; padding: 0 12px; font-size: .85rem; }
 .btn.danger { color: var(--ruby); border-color: var(--ruby); }
-.btn, .pill, .tab, .seg, .ctb, .fav, .x, .nav button, .dot { position: relative; overflow: hidden; }
+.btn, .pill, .tab, .seg, .ctb, .fav, .x, .nav button, .dot, .tswitch button, .ibtn { position: relative; overflow: hidden; }
 .fab { overflow: hidden; }
-.btn, .pill, .tab, .seg, .fav, .x, .fab, .nav button { transition: transform .15s ease, border-color .2s, background-color .2s; -webkit-tap-highlight-color: transparent; }
-.btn:active, .pill:active, .tab:active, .seg:active, .fav:active, .x:active, .fab:active, .nav button:active { transform: scale(.94); }
+.btn, .pill, .tab, .seg, .fav, .x, .fab, .nav button, .tswitch button, .ibtn { transition: transform .15s ease, border-color .2s, background-color .2s; -webkit-tap-highlight-color: transparent; }
+.btn:active, .pill:active, .tab:active, .seg:active, .fav:active, .x:active, .fab:active, .nav button:active, .tswitch button:active, .ibtn:active { transform: scale(.9); }
 .rip { position: absolute; border-radius: 50%; background: rgba(255,255,255,.4); transform: scale(0); animation: rip .65s ease-out forwards; pointer-events: none; }
 @keyframes rip { to { transform: scale(1); opacity: 0; } }
 .logo-img { flex: none; width: 38px; height: 38px; border-radius: 50%; object-fit: cover; background: #fff; border: 2px solid var(--a1); box-shadow: 0 0 18px -2px var(--a1); transition: transform .25s cubic-bezier(.3,1.6,.5,1); }
@@ -221,7 +237,7 @@ footer { margin-top: 44px; padding-top: 28px; border-top: 1px solid var(--line);
 .foot-legal { padding-top: 18px; border-top: 1px solid var(--line); font-size: .82rem; }
 .foot-legal p { margin: 0 0 8px; }
 @media (min-width: 620px) { .foot-grid { grid-template-columns: 1.3fr 1fr 1fr; } }
-.ctrow { display: flex; flex-wrap: wrap; gap: 10px; padding: 6px 2px 12px; margin-bottom: 8px; }
+.ctrow { display: flex; gap: 10px; overflow-x: auto; padding: 6px 2px 12px; margin-bottom: 8px; scroll-snap-type: x proximity; scrollbar-width: none; }
 .ctb { flex: none; scroll-snap-align: start; display: inline-flex; align-items: center; gap: 10px; padding: 6px 18px 6px 6px; border-radius: 999px; border: 1px solid var(--line2); background: linear-gradient(180deg, var(--surface2), var(--surface)); text-decoration: none; color: var(--fg); font: inherit; font-weight: 600; cursor: pointer; transition: transform .18s, box-shadow .2s, border-color .2s; -webkit-tap-highlight-color: transparent; }
 .ctb:hover { border-color: var(--c1); box-shadow: 0 10px 26px -12px var(--c1); transform: translateY(-2px); }
 .ctb:active { transform: scale(.93); }
@@ -285,8 +301,8 @@ footer { margin-top: 44px; padding-top: 28px; border-top: 1px solid var(--line);
    GitHub সেটিংস — আপলোড করার আগে এই তিনটি লাইন নিজের রিপোজিটরি অনুযায়ী
    বদলে দিন, নাহলে অ্যাডমিন লগইন/প্রকাশ কাজ করবে না।
    ===================================================================== */
-var GH_OWNER = "md-rakibul-islam-bd";
-var GH_REPO = "premium-apps";
+var GH_OWNER = "YOUR_GITHUB_USERNAME";   // যেমন: "md-rakibul-islam-bd"
+var GH_REPO = "YOUR_REPO_NAME";          // যেমন: "premium-apps"
 var GH_BRANCH = "main";
 var GH_DATA_PATH = "data.json";
 var TOKEN_KEY = "pa-gh-token";
@@ -395,10 +411,17 @@ $("root").innerHTML =
   '<div class="ticker" id="ticker" hidden></div>' +
   '<header class="bar"><div class="bar-in">' +
     '<a class="logo" href="#top" aria-label="' + esc(NAME1 + " " + NAME2) + '"><img class="logo-img" src="' + LOGO_IMG + '" alt=""><span class="lname" id="lname"></span></a>' +
-    '<div class="search"><label class="sr" for="q">অ্যাপ খুঁজুন</label><input id="q" type="search" placeholder="অ্যাপ খুঁজুন  ( / )" autocomplete="off"></div>' +
-    '<div class="acts"><button class="pill" id="themeBtn" type="button" aria-label="থিম বদলান"></button>' +
-    '<button class="pill" id="favBtn" type="button" aria-pressed="false" aria-label="পছন্দের অ্যাপ">♥ <span id="favN">0</span></button>' +
-    '<div class="accents" id="accents" role="group" aria-label="রং বেছে নিন"></div></div>' +
+    '<div class="utilrow">' +
+      '<div class="acts">' +
+        '<button class="ibtn" id="favBtn" type="button" aria-pressed="false" aria-label="পছন্দের অ্যাপ">♥</button>' +
+        '<div class="tswitch" id="tswitch" role="group" aria-label="থিম বেছে নিন">' +
+          '<button type="button" data-theme-opt="light" aria-label="লাইট থিম">☀️</button>' +
+          '<button type="button" data-theme-opt="dark" aria-label="ডার্ক থিম">🌙</button>' +
+        "</div>" +
+        '<div class="accents" id="accents" role="group" aria-label="রং বেছে নিন"></div>' +
+      "</div>" +
+      '<div class="search"><label class="sr" for="q">অ্যাপ খুঁজুন</label><input id="q" type="search" placeholder="অ্যাপ খুঁজুন  ( / )" autocomplete="off"></div>' +
+    "</div>" +
   '</div></header>' +
   '<main id="top" class="wrap">' +
     '<section class="hero"><h1 class="name" aria-label="' + esc(NAME1 + " " + NAME2) + '"><a class="rbl" id="rbl"><span class="rb" id="rb">' + heroInner() + '</span></a></h1>' +
@@ -407,7 +430,7 @@ $("root").innerHTML =
     '<ul class="facts" id="facts"></ul>' +
     '<button class="btn pri help-cta" type="button" data-act="help">▶ কিভাবে ডাউনলোড ও ইনস্টল করবেন দেখুন</button>' +
     '<div id="ownernote"></div></section>' +
-    '<section id="picksec" hidden><div class="sec-h"><h2><small>Editor\'s Choice</small>সম্পাদকের বাছাই</h2><div class="nav"><button type="button" data-pick="-1" aria-label="আগেরটি">‹</button><button type="button" data-pick="1" aria-label="পরেরটি">›</button></div></div><div class="picks" id="picks"></div></section>' +
+    '<section id="picksec" hidden><div class="sec-h"><h2><small>Editor\'s Choice</small>সম্পাদকের বাছাই</h2><div class="nav"><button type="button" data-pick="-1" aria-label="আগেরটি">‹</button><button type="button" data-pick="1" aria-label="পরেরটি">›</button></div></div><div class="picks" id="picks"></div><div class="pickdots" id="pickdots" role="tablist" aria-label="স্লাইড নির্বাচন" hidden></div></section>' +
     '<section><div class="sec-h"><h2><small>Collection</small>সব অ্যাপ</h2></div>' +
     '<div class="tools"><div class="tabs" id="tabs" role="group" aria-label="ক্যাটাগরি"></div>' +
     '<div class="row"><div class="segs" id="segs" role="group" aria-label="ধরন"></div>' +
@@ -451,8 +474,14 @@ function cardHtml(a) {
     (admin ? '<button class="btn sm" type="button" data-edit="' + a.id + '">সম্পাদনা</button>' : "") + "</div></article>";
 }
 function pickHtml(a) {
-  return '<article class="pick" style="--h:' + hue(a.name) + '"><div class="pick-top">' + icon(a) + '<div><strong>' + esc(a.name) + "</strong><small>" + esc(a.cat) + " · v" + esc(a.ver) + "</small></div></div>" +
-    "<p>" + esc(a.desc) + '</p><div class="tags">' + badge(a) + (isNew(a) ? '<span class="badge new">NEW</span>' : "") + '</div><div class="pick-foot">' + dl(a) + '<button class="btn" type="button" data-open="' + a.id + '">বিস্তারিত</button></div></article>';
+  var t = TYPES[a.type] || TYPES.original;
+  var ti = a.type === "mod" ? "🛠️" : a.type === "premium" ? "👑" : "📦";
+  return '<article class="pick" style="--h:' + hue(a.name) + '">' +
+    '<div class="pick-top2"><span class="pick-badge">' + ti + " " + t[0] + (isNew(a) ? " · NEW" : "") + "</span></div>" +
+    '<span class="pick-icon">' + icon(a, "lg") + "</span>" +
+    '<div class="pick-info"><strong class="pick-title">' + esc(a.name) + '</strong><p class="pick-desc">' + esc(a.desc) + "</p>" +
+    '<div class="pick-meta"><span>★ ' + a.rating.toFixed(1) + "</span><span>⬇ " + cnum(a.downloads) + "</span></div></div>" +
+    '<div class="pick-foot">' + dl(a) + '<button class="btn sm ghost" type="button" data-open="' + a.id + '">বিস্তারিত</button></div></article>';
 }
 
 /* ---------- rendering ---------- */
@@ -491,6 +520,32 @@ function renderPicks() {
   var f = data.apps.filter(function (a) { return a.featured; });
   $("picksec").hidden = !f.length;
   $("picks").innerHTML = f.map(pickHtml).join("");
+  renderPickDots(f.length);
+}
+function renderPickDots(n) {
+  var el = $("pickdots"); if (!el) return;
+  if (n < 2) { el.hidden = true; el.innerHTML = ""; return; }
+  el.hidden = false;
+  var html = "";
+  for (var i = 0; i < n; i++) html += '<button class="pickdot" type="button" data-pickdot="' + i + '" aria-label="স্লাইড ' + (i + 1) + '" aria-current="' + (i === 0) + '"></button>';
+  el.innerHTML = html;
+}
+var pickScrollT;
+function updateActiveDot() {
+  var wrap = $("picks"), dots = $("pickdots");
+  if (!wrap || !dots || dots.hidden || !dots.children.length) return;
+  var child = wrap.children[0]; if (!child) return;
+  var cs = getComputedStyle(wrap);
+  var gap = parseFloat(cs.columnGap || cs.gap || "0") || 0;
+  var w = child.getBoundingClientRect().width + gap;
+  var idx = w ? Math.round(wrap.scrollLeft / w) : 0;
+  idx = Math.max(0, Math.min(dots.children.length - 1, idx));
+  for (var i = 0; i < dots.children.length; i++) dots.children[i].setAttribute("aria-current", String(i === idx));
+}
+function scrollToPick(i) {
+  var wrap = $("picks"); if (!wrap || !wrap.children.length) return;
+  var child = wrap.children[Math.max(0, Math.min(wrap.children.length - 1, i))];
+  if (child) wrap.scrollTo({ left: child.offsetLeft - wrap.offsetLeft, behavior: reduce ? "auto" : "smooth" });
 }
 function renderTabs() {
   var cats = []; data.apps.forEach(function (a) { if (cats.indexOf(a.cat) < 0) cats.push(a.cat); });
@@ -553,20 +608,25 @@ function renderFoot() {
     "<p>© " + new Date().getFullYear() + " " + esc(NAME1) + " — সর্বস্বত্ব সংরক্ষিত।</p></div>";
 }
 function renderAccents() {
-  var a = [["gold", "#f6cf72", "#c8892a"], ["ruby", "#ff9cae", "#d62a50"], ["emerald", "#72f2c8", "#0e9a70"], ["sapphire", "#94c6ff", "#3a6fe0"]];
+  var a = [["gold", "#f6cf72", "#c8892a"], ["emerald", "#72f2c8", "#0e9a70"], ["sapphire", "#94c6ff", "#3a6fe0"]];
   var cur = document.documentElement.dataset.accent || "gold";
+  if (cur === "ruby") { cur = "gold"; delete document.documentElement.dataset.accent; lsSet("pa-accent", "gold"); }
   $("accents").innerHTML = a.map(function (x) { return '<button class="dot" type="button" data-accent="' + x[0] + '" style="--c1:' + x[1] + ";--c2:" + x[2] + '" aria-pressed="' + (cur === x[0]) + '" aria-label="' + x[0] + ' রং"></button>'; }).join("");
 }
-function renderFavBtn() { $("favN").textContent = nf.format(favs.size); $("favBtn").setAttribute("aria-pressed", String(ui.fav)); }
-var THEME_LABELS = { auto: "🌓 অটো", light: "☀️ লাইট", dark: "🌙 ডার্ক" };
+function renderFavBtn() { $("favBtn").setAttribute("aria-label", "পছন্দের অ্যাপ (" + nf.format(favs.size) + "টি)"); $("favBtn").setAttribute("aria-pressed", String(ui.fav)); }
 function applyTheme(pref) {
   if (pref === "light" || pref === "dark") document.documentElement.dataset.theme = pref;
   else delete document.documentElement.dataset.theme;
 }
+function effectiveTheme() {
+  if (themePref === "light" || themePref === "dark") return themePref;
+  return (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+}
 function renderThemeBtn() {
-  var b = $("themeBtn"); if (!b) return;
-  b.textContent = THEME_LABELS[themePref] || THEME_LABELS.auto;
-  b.setAttribute("aria-label", "থিম বদলান (এখন: " + (THEME_LABELS[themePref] || THEME_LABELS.auto) + ")");
+  var g = $("tswitch"); if (!g) return;
+  var eff = effectiveTheme();
+  var btns = g.querySelectorAll("[data-theme-opt]");
+  for (var i = 0; i < btns.length; i++) btns[i].setAttribute("aria-pressed", String(btns[i].dataset.themeOpt === eff));
 }
 function renderAdmin() {
   var box = $("adminbox");
@@ -797,7 +857,7 @@ function doImport(file) {
 /* ---------- events ---------- */
 document.addEventListener("click", function (e) {
   if (e.target === $("ov")) return hideSheet();
-  var t = e.target.closest("[data-open],[data-cat],[data-type],[data-fav],[data-close],[data-nolink],[data-edit],[data-act],[data-copy],[data-pick],[data-accent],[data-mail]");
+  var t = e.target.closest("[data-open],[data-cat],[data-type],[data-fav],[data-close],[data-nolink],[data-edit],[data-act],[data-copy],[data-pick],[data-pickdot],[data-accent],[data-mail]");
   if (!t) return;
   var d = t.dataset;
   if (d.open) openDetail(d.open);
@@ -810,6 +870,7 @@ document.addEventListener("click", function (e) {
   else if (d.copy) { var url = location.href.split("#")[0] + "#app-" + d.copy; try { navigator.clipboard.writeText(url).then(function () { toast("লিংক কপি হয়েছে।"); }, function () { toast(url); }); } catch (x) { toast(url); } }
   else if (d.mail) { try { navigator.clipboard.writeText(d.mail).then(function () { toast("ইমেইল ঠিকানা কপি হয়েছে: " + d.mail); }, function () { toast(d.mail); }); } catch (x) { toast(d.mail); } }
   else if (d.pick) { $("picks").scrollBy({ left: (+d.pick) * Math.min(360, $("picks").clientWidth * 0.85), behavior: reduce ? "auto" : "smooth" }); }
+  else if (d.pickdot) { scrollToPick(+d.pickdot); }
   else if (d.accent) { document.documentElement.dataset.accent = d.accent; lsSet("pa-accent", d.accent); renderAccents(); }
   else if (d.act) {
     var a = d.act;
@@ -847,8 +908,9 @@ document.addEventListener("input", function (e) {
   else if (e.target.id === "f-name") drawIconPrev();
 });
 $("favBtn").addEventListener("click", function () { ui.fav = !ui.fav; renderFavBtn(); renderGrid(); });
-$("themeBtn").addEventListener("click", function () {
-  themePref = themePref === "auto" ? "light" : themePref === "light" ? "dark" : "auto";
+$("tswitch").addEventListener("click", function (e) {
+  var b = e.target.closest("[data-theme-opt]"); if (!b) return;
+  themePref = b.dataset.themeOpt;
   lsSet("pa-theme", themePref); applyTheme(themePref); renderThemeBtn();
 });
 $("viewBtn").addEventListener("click", function () { ui.view = ui.view === "list" ? "grid" : "list"; lsSet("pa-view", ui.view); renderGrid(); });
@@ -878,7 +940,7 @@ function fitLogo() {
 }
 function refit() { fitHero(); fitLogo(); }
 document.addEventListener("pointerdown", function (e) {
-  var t = e.target.closest(".btn,.pill,.tab,.seg,.ctb,.fav,.x,.fab,.nav button");
+  var t = e.target.closest(".btn,.pill,.tab,.seg,.ctb,.fav,.x,.fab,.nav button,.tswitch button");
   if (!t || t.disabled || reduce) return;
   var r = t.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2;
   var s = document.createElement("span"); s.className = "rip";
@@ -895,8 +957,15 @@ document.addEventListener("click", function (e) {
 /* ---------- start ---------- */
 var savedAccent = lsGet("pa-accent", "gold"); if (savedAccent !== "gold") document.documentElement.dataset.accent = savedAccent;
 var themePref = lsGet("pa-theme", "auto"); applyTheme(themePref); renderThemeBtn();
+if (window.matchMedia) {
+  var mqDark = matchMedia("(prefers-color-scheme: dark)");
+  var onMqChange = function () { if (themePref === "auto") renderThemeBtn(); };
+  if (mqDark.addEventListener) mqDark.addEventListener("change", onMqChange);
+  else if (mqDark.addListener) mqDark.addListener(onMqChange);
+}
 ui.view = lsGet("pa-view", "grid") === "list" ? "list" : "grid";
 renderAccents(); renderAll(); syncHash(); refit();
+$("picks").addEventListener("scroll", function () { clearTimeout(pickScrollT); pickScrollT = setTimeout(updateActiveDot, 70); }, { passive: true });
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(refit);
 var rt; window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(refit, 120); });
 
