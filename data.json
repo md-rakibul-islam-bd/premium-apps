@@ -3,14 +3,43 @@
     "tagline": "আমার সেরা অ্যাপের সংগ্রহ। বেছে নিন, বিস্তারিত দেখুন, তারপর সরাসরি ডাউনলোড করুন।",
     "announce": "—⚡ শুধুই প্রিমিয়াম অ্যাপস এখানে — যে'কোনো প্রয়োজনে নিচের কন্টাক্ট বাটন ব্যবহার করুন ⚡—",
     "demo": false,
+    "tutorial": "",
     "contacts": [
-      { "kind": "gmail", "label": "Gmail", "url": "premium.apps.byrakib@gmail.com" },
-      { "kind": "github", "label": "GitHub", "url": "https://github.com/md-rakibul-islam-bd" },
-      { "kind": "instagram", "label": "Instagram", "url": "https://www.instagram.com/md.rakibul.islam__" },
-      { "kind": "threads", "label": "Threads", "url": "https://www.threads.com/@md.rakibul.islam__" },
-      { "kind": "telegram", "label": "Telegram", "url": "https://t.me/md_rakibul_islam_bd" },
-      { "kind": "pinterest", "label": "Pinterest", "url": "https://pin.it/md_rakibul_islam_bd" },
-      { "kind": "tiktok", "label": "TikTok", "url": "https://www.tiktok.com/@md.rakibul.islam__" }
+      {
+        "kind": "gmail",
+        "label": "Gmail",
+        "url": "premium.apps.byrakib@gmail.com"
+      },
+      {
+        "kind": "github",
+        "label": "GitHub",
+        "url": "https://github.com/md-rakibul-islam-bd"
+      },
+      {
+        "kind": "instagram",
+        "label": "Instagram",
+        "url": "https://www.instagram.com/md.rakibul.islam__"
+      },
+      {
+        "kind": "threads",
+        "label": "Threads",
+        "url": "https://www.threads.com/@md.rakibul.islam__"
+      },
+      {
+        "kind": "telegram",
+        "label": "Telegram",
+        "url": "https://t.me/md_rakibul_islam_bd"
+      },
+      {
+        "kind": "pinterest",
+        "label": "Pinterest",
+        "url": "https://pin.it/md_rakibul_islam_bd"
+      },
+      {
+        "kind": "tiktok",
+        "label": "TikTok",
+        "url": "https://www.tiktok.com/@md.rakibul.islam__"
+      }
     ]
   },
   "apps": [
@@ -23,7 +52,7 @@
       "size": "105 MB",
       "android": "Android 8.0+",
       "updated": "2026-12-08",
-      "downloads": 0,
+      "downloads": 96,
       "rating": 4.5,
       "type": "premium",
       "featured": true,
@@ -40,7 +69,10 @@
         "✨ এ ছাড়াও আরও 100+ ফিচার'স আছে , যা পছন্দমতো অন অফ করতে পারবেন ✨"
       ],
       "links": [
-        { "label": "ডাউনলোড", "url": "https://drive.google.com/drive/folders/1wRfBgUOGEyyWxucVunXf4zLqxu5SZ3dC" }
+        {
+          "label": "ডাউনলোড",
+          "url": "https://drive.google.com/drive/folders/1wRfBgUOGEyyWxucVunXf4zLqxu5SZ3dC"
+        }
       ],
       "icon": ""
     }
