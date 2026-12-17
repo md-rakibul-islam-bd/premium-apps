@@ -58,18 +58,17 @@
       "featured": true,
       "desc": "TikTok ♕ হলো সাধারণ TikTok অ্যাপের একটি উন্নত ও কাস্টমাইজড সংস্করণ, যেখানে অতিরিক্ত গোপনীয়তা, বাড়তি নিয়ন্ত্রণ এবং প্রয়োজনীয় অনেক সুবিধা যুক্ত করা হয়েছে। যারা সাধারণ অ্যাপের সীমাবদ্ধতা, অপ্রয়োজনীয় পপ-আপ বা বাড়তি কন্ট্রোলের অভাব ছাড়া আরও স্মুথ ও স্বাধীনভাবে TikTok ব্যবহার করতে চান, তাদের জন্য এই ভার্সনটি বিশেষভাবে তৈরি। এতে প্রাইভেসি গার্ড, ডাউনলোড ও প্লেব্যাক কন্ট্রোল, ফিড ফিল্টারিং এবং কাস্টমাইজেশনের বিস্তৃত সুবিধা রয়েছে।",
       "changes": [
-        "প্রাইভেসি ও নিয়ন্ত্রণ:",
-        "​Ghost mode (গোপন মোড)",
-        "Hide read receipts (রিড রিসিপ্ট লুকানো)",
-        "​Disable telemetry (ট্র্যাকিং বন্ধ)",
-        "Block contact list access (কন্ট্যাক্ট অ্যাক্সেস ব্লক)",
-        "App lock (অ্যাপ লক)",
-        "​Region spoof (রিজিয়ন পরিবর্তন/স্পুফ)",
-        "SIM spoof (সিম তথ্য পরিবর্তন/স্পুফ)",
-        "​ডাউনলোড ও মিডিয়া:",
-        "​Advanced downloads (উন্নত ডাউনলোড)",
-        "Always upload in HD (সবসময় হাই কোয়ালিটি আপলোড)",
-        "​Picture-in-picture (ছোট পপ-আপ উইন্ডো)"
+        "Ghost mode (গোপন মোড) ও Hide read receipts (রিড রিসিপ্ট লুকানো)",
+        "​Disable telemetry (ট্র্যাকিং বন্ধ), Block contact list access (কন্ট্যাক্ট অ্যাক্সেস ব্লক) ও App lock (অ্যাপ লক)",
+        "​Region spoof (রিজিয়ন পরিবর্তন/স্পুফ) ও SIM spoof (সিম তথ্য পরিবর্তন/স্পুফ)",
+        "Advanced downloads (উন্নত ডাউনলোড) ও Always upload in HD (সবসময় এইচডি আপলোড)",
+        "​Picture-in-picture (ছোট পপ-আপ উইন্ডো) ও Keep playing in the background (ব্যাকগ্রাউন্ডে চালানো)",
+        "​Playback speed (প্লেব্যাক স্পিড), Playback quality (ভিডিও কোয়ালিটি) ও Show the progress bar (প্রোগ্রেস বার দেখানো)",
+        "AMOLED dark theme (গাঢ় ডার্ক থিম), Use system font (ফোনের ফন্ট ব্যবহার) ও UI scale (ইন্টারফেস সাইজ নিয়ন্ত্রণ)",
+        "​Hide already seen videos (দেখা ভিডিও লুকানো) ও Hide floating promotions (ভাসমান প্রমোশন লুকানো)",
+        "​Hide feed LIVE/follow/save/search buttons (ফিডের অপ্রয়োজনীয় বাটন লুকানো) ও Hide inbox stories (ইনবক্স স্টোরি লুকানো)",
+        "​Show exact counts (সঠিক সংখ্যা দেখানো), Copy bio/IDs (বায়ো/আইডি কপি) ও Translate comments (কমেন্ট অনুবাদ)",
+        "✨এ ছাড়া আরও 100+ ফিচার আছে যা পছন্দমতো অন/অফ করে নিতে পারবেন।✨"
       ],
       "links": [
         {
