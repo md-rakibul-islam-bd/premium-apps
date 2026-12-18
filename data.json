@@ -44,6 +44,29 @@
   },
   "apps": [
     {
+      "id": "telegram",
+      "name": "Telegram ♔",
+      "dev": "𓆩❤️‍🔥𓆪〲𝗥𝗮𝗸𝖎𝗯ヽ⦂═━──♛",
+      "cat": "Social Media, Massaging",
+      "ver": "13.3.1 😉",
+      "size": "81 MB",
+      "android": "Android 12+",
+      "updated": "2026-12-18",
+      "downloads": 0,
+      "rating": 4.5,
+      "type": "mod",
+      "featured": true,
+      "desc": "",
+      "changes": [],
+      "links": [
+        {
+          "label": "ডাউনলোড",
+          "url": "https://drive.google.com/file/d/18djD3zKC3Ei2Jekh4MarS_cBzSTYSFWx/view?usp=drivesdk"
+        }
+      ],
+      "icon": ""
+    },
+    {
       "id": "tiktok",
       "name": "TikTok ♔",
       "dev": "😉",
