@@ -169,7 +169,35 @@ header, main, footer, .ticker { position: relative; z-index: 1; }
 .ctl select { height: 36px; border-radius: 10px; border: 1px solid var(--line2); background: var(--surface); padding: 0 10px; }
 .count { color: var(--muted); font-size: .88rem; margin: 0 0 12px; }
 
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.grid.list { grid-template-columns: 1fr; gap: 10px; }
+@media (min-width: 540px) { .grid:not(.list) { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; } }
+.grid:not(.list) .card { padding: 12px; gap: 8px; border-radius: 14px; }
+.grid:not(.list) .icon { width: 42px; height: 42px; border-radius: 12px; font-size: 1.05rem; }
+.grid:not(.list) .card-top { flex-wrap: wrap; padding-right: 34px; gap: 8px; }
+.grid:not(.list) .open { gap: 8px; }
+.grid:not(.list) .ct strong { font-size: .88rem; }
+.grid:not(.list) .ct .cver, .grid:not(.list) .ct .cdev { font-size: .72rem; }
+.grid:not(.list) .ghost2 { flex: 1 1 100%; margin-left: 0; text-align: center; }
+.grid:not(.list) .fav { width: 30px; height: 30px; font-size: .88rem; top: 8px; right: 8px; }
+.grid:not(.list) .meta { font-size: .72rem; gap: 4px 6px; }
+.grid:not(.list) .card-foot .btn { font-size: .8rem; padding: 0 10px; height: 36px; }
+@media (min-width: 540px) {
+  .grid:not(.list) .card { padding: 16px; gap: 12px; }
+  .grid:not(.list) .icon { width: 52px; height: 52px; border-radius: 15px; font-size: 1.4rem; }
+  .grid:not(.list) .card-top { padding-right: 40px; gap: 10px; }
+  .grid:not(.list) .ct strong { font-size: 1rem; }
+  .grid:not(.list) .ct .cver, .grid:not(.list) .ct .cdev { font-size: .8rem; }
+  .grid:not(.list) .fav { width: 36px; height: 36px; font-size: 1rem; top: 10px; right: 10px; }
+  .grid:not(.list) .meta { font-size: .84rem; gap: 6px 12px; }
+}
+.pager { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.pgnums { display: flex; flex-wrap: wrap; gap: 6px; }
+.pgbtn { height: 36px; min-width: 36px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--line2); background: var(--surface); color: var(--muted); font-family: var(--font-ui); font-weight: 600; font-size: .85rem; }
+.pgbtn.pgnum-on { color: var(--a-fg); background: linear-gradient(135deg, var(--a1), var(--a2)); border-color: transparent; }
+.pgbtn.pgnav { white-space: nowrap; }
+.pgbtn.pgmore { color: var(--a1); border-color: var(--a1); background: var(--a-soft); }
+.pgbtn:disabled { opacity: .4; }
 .card { position: relative; min-width: 0; display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 18px; border: 1px solid var(--line); background: linear-gradient(180deg, var(--surface2), var(--surface)); transition: border-color .2s, transform .2s, box-shadow .2s; }
 .card:hover { border-color: var(--a1); transform: translateY(-2px); box-shadow: 0 14px 34px -18px var(--a1); }
 .card-top { display: flex; align-items: flex-start; gap: 10px; min-width: 0; padding-right: 40px; }
@@ -308,8 +336,8 @@ footer { margin-top: 44px; padding-top: 28px; border-top: 1px solid var(--line);
    GitHub সেটিংস — আপলোড করার আগে এই তিনটি লাইন নিজের রিপোজিটরি অনুযায়ী
    বদলে দিন, নাহলে অ্যাডমিন লগইন/প্রকাশ কাজ করবে না।
    ===================================================================== */
-var GH_OWNER = "md-rakibul-islam-bd";
-var GH_REPO = "premium-apps";
+var GH_OWNER = "YOUR_GITHUB_USERNAME";   // যেমন: "md-rakibul-islam-bd"
+var GH_REPO = "YOUR_REPO_NAME";          // যেমন: "premium-apps"
 var GH_BRANCH = "main";
 var GH_DATA_PATH = "data.json";
 var TOKEN_KEY = "pa-gh-token";
@@ -384,7 +412,8 @@ function lsGetToken() { try { return localStorage.getItem(TOKEN_KEY) || ""; } ca
 var data = normData({});
 var ghToken = lsGetToken();
 var dirty = false, admin = false, canAdmin = !!ghToken;
-var ui = { cat: "সব", type: "all", sort: "new", view: "grid", q: "", fav: false };
+var ui = { cat: "সব", type: "all", sort: "new", view: "grid", q: "", fav: false, page: 1 };
+var PAGE_SIZE = 6;
 var favs = new Set(lsGet("pa-favs", []));
 var openId = null, sheetKind = null, lastFocus = null, editIcon = "", delArm = false, statsDone = false;
 var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -443,7 +472,7 @@ $("root").innerHTML =
     '<div class="row"><div class="segs" id="segs" role="group" aria-label="ধরন"></div>' +
     '<div class="ctl"><select id="sort" aria-label="সাজান"><option value="new">নতুন আপডেট</option><option value="pop">বেশি ডাউনলোড</option><option value="rate">রেটিং</option><option value="name">নাম (A-Z)</option></select>' +
     '<button class="seg" id="viewBtn" type="button" aria-label="দেখার ধরন বদলান">তালিকা</button></div></div></div>' +
-    '<p class="count" id="count" aria-live="polite"></p><div class="grid" id="grid"></div></section>' +
+    '<p class="count" id="count" aria-live="polite"></p><div class="grid" id="grid"></div><nav class="pager" id="pager" aria-label="পেজ"></nav></section>' +
     '<div class="feat" aria-hidden="true">' +
       '<div><span class="fi">🛡️</span><b>১০০% নিরাপদ</b><span>সব অ্যাপ যাচাই করা</span></div>' +
       '<div><span class="fi">⚡</span><b>দ্রুত সার্ভার</b><span>সরাসরি দ্রুত ডাউনলোড</span></div>' +
@@ -583,9 +612,33 @@ function renderGrid() {
   $("count").textContent = nf.format(r.length) + "টি অ্যাপ" + (ui.fav ? " (পছন্দের)" : "");
   if (!r.length) {
     var msg = !data.apps.length ? "এখনো কোনো অ্যাপ যোগ হয়নি।" : ui.fav ? "পছন্দের তালিকায় এখনো কিছু নেই। কার্ডের ♥ চেপে রাখুন।" : "কোনো অ্যাপ পাওয়া যায়নি। অন্য শব্দ বা ক্যাটাগরি দিয়ে দেখুন।";
-    g.innerHTML = '<div class="empty">' + msg + "</div>"; return;
+    g.innerHTML = '<div class="empty">' + msg + "</div>"; $("pager").innerHTML = ""; return;
   }
-  g.innerHTML = r.map(cardHtml).join("");
+  var totalPages = Math.max(1, Math.ceil(r.length / PAGE_SIZE));
+  if (ui.page > totalPages) ui.page = totalPages;
+  if (ui.page < 1) ui.page = 1;
+  var start = (ui.page - 1) * PAGE_SIZE;
+  var pageItems = (ui.view === "list") ? r : r.slice(start, start + PAGE_SIZE);
+  g.innerHTML = pageItems.map(cardHtml).join("");
+  renderPager(r.length, totalPages);
+}
+function goPage(n) {
+  var g = $("grid");
+  ui.page = n;
+  renderGrid();
+  g.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+}
+function renderPager(total, totalPages) {
+  var p = $("pager");
+  if (ui.view === "list" || totalPages <= 1) { p.innerHTML = ""; return; }
+  var html = '<button class="pgbtn pgnav" type="button" data-pg="' + (ui.page - 1) + '"' + (ui.page <= 1 ? " disabled" : "") + '>‹ আগের</button>';
+  html += '<div class="pgnums">';
+  for (var i = 1; i <= totalPages; i++) {
+    html += '<button class="pgbtn pgnum' + (i === ui.page ? ' pgnum-on' : '') + '" type="button" data-pg="' + i + '"' + (i === ui.page ? ' aria-current="true"' : '') + '>' + nf.format(i) + '</button>';
+  }
+  html += '</div>';
+  html += '<button class="pgbtn pgnav pgmore" type="button" data-pg="' + (ui.page + 1) + '"' + (ui.page >= totalPages ? " disabled" : "") + '>আরও দেখুন ›</button>';
+  p.innerHTML = html;
 }
 var ICONS = {
   gmail: '<rect x="3.3" y="6" width="17.4" height="12.5" rx="2.6"/><path d="M4 7.3l8 6.2 8-6.2"/>',
@@ -875,12 +928,13 @@ function doImport(file) {
 /* ---------- events ---------- */
 document.addEventListener("click", function (e) {
   if (e.target === $("ov")) return hideSheet();
-  var t = e.target.closest("[data-open],[data-cat],[data-type],[data-fav],[data-close],[data-nolink],[data-edit],[data-act],[data-copy],[data-pick],[data-pickdot],[data-accent],[data-mail]");
+  var t = e.target.closest("[data-open],[data-cat],[data-type],[data-fav],[data-close],[data-nolink],[data-edit],[data-act],[data-copy],[data-pick],[data-pickdot],[data-accent],[data-mail],[data-pg]");
   if (!t) return;
   var d = t.dataset;
   if (d.open) openDetail(d.open);
-  else if (d.cat) { ui.cat = d.cat; renderTabs(); renderGrid(); }
-  else if (d.type) { ui.type = d.type; renderTabs(); renderGrid(); }
+  else if (d.pg !== undefined) { if (t.disabled) return; var n = +d.pg; if (n >= 1) goPage(n); }
+  else if (d.cat) { ui.cat = d.cat; ui.page = 1; renderTabs(); renderGrid(); }
+  else if (d.type) { ui.type = d.type; ui.page = 1; renderTabs(); renderGrid(); }
   else if (d.fav) { if (favs.has(d.fav)) favs.delete(d.fav); else favs.add(d.fav); lsSet("pa-favs", Array.from(favs)); renderFavBtn(); renderGrid(); if (sheetKind === "detail") { var fb = qs('[data-fav]', $("sheet")); if (fb) { var on = favs.has(d.fav); fb.setAttribute("aria-pressed", String(on)); fb.textContent = on ? "♥ পছন্দের" : "♡ পছন্দ করুন"; } } }
   else if (d.close) hideSheet();
   else if (d.nolink) toast("এই অ্যাপের ডাউনলোড লিংক এখনো যোগ করা হয়নি।");
@@ -900,8 +954,8 @@ document.addEventListener("click", function (e) {
     else if (a === "settings") openSettings();
     else if (a === "help") openHelp();
     else if (a === "home") { window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }); }
-    else if (a === "allapps") { ui.cat = "সব"; ui.type = "all"; ui.fav = false; ui.q = ""; $("q").value = ""; renderTabs(); renderGrid(); $("grid").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); }
-    else if (a === "favlink") { ui.fav = true; renderFavBtn(); renderGrid(); $("grid").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); }
+    else if (a === "allapps") { ui.cat = "সব"; ui.type = "all"; ui.fav = false; ui.q = ""; ui.page = 1; $("q").value = ""; renderTabs(); renderGrid(); $("grid").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); }
+    else if (a === "favlink") { ui.fav = true; ui.page = 1; renderFavBtn(); renderGrid(); $("grid").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); }
     else if (a === "publish") doPublish(t);
     else if (a === "import") $("imp").click();
     else if (a === "backup") doBackup();
@@ -919,19 +973,19 @@ document.addEventListener("submit", function (e) {
 document.addEventListener("change", function (e) {
   if (e.target.id === "f-icon") pickIcon(e.target.files && e.target.files[0]);
   else if (e.target.id === "imp") { doImport(e.target.files && e.target.files[0]); e.target.value = ""; }
-  else if (e.target.id === "sort") { ui.sort = e.target.value; renderGrid(); }
+  else if (e.target.id === "sort") { ui.sort = e.target.value; ui.page = 1; renderGrid(); }
 });
 document.addEventListener("input", function (e) {
-  if (e.target.id === "q") { ui.q = e.target.value; renderGrid(); }
+  if (e.target.id === "q") { ui.q = e.target.value; ui.page = 1; renderGrid(); }
   else if (e.target.id === "f-name") drawIconPrev();
 });
-$("favBtn").addEventListener("click", function () { ui.fav = !ui.fav; renderFavBtn(); renderGrid(); });
+$("favBtn").addEventListener("click", function () { ui.fav = !ui.fav; ui.page = 1; renderFavBtn(); renderGrid(); });
 $("tswitch").addEventListener("click", function (e) {
   var b = e.target.closest("[data-theme-opt]"); if (!b) return;
   themePref = b.dataset.themeOpt;
   lsSet("pa-theme", themePref); applyTheme(themePref); renderThemeBtn();
 });
-$("viewBtn").addEventListener("click", function () { ui.view = ui.view === "list" ? "grid" : "list"; lsSet("pa-view", ui.view); renderGrid(); });
+$("viewBtn").addEventListener("click", function () { ui.view = ui.view === "list" ? "grid" : "list"; ui.page = 1; lsSet("pa-view", ui.view); renderGrid(); });
 document.addEventListener("keydown", function (e) {
   if (e.key === "Escape" && !$("ov").hidden) hideSheet();
   else if (e.key === "/" && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) && $("ov").hidden) { e.preventDefault(); $("q").focus(); }
