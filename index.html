@@ -134,14 +134,16 @@ header, main, footer, .ticker { position: relative; z-index: 1; }
 .sec-h h2 small { font-family: var(--font-ui); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--a1); display: block; }
 .nav { display: flex; gap: 6px; }
 .nav button { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line2); background: var(--surface); }
-.picks { position: relative; min-height: 220px; max-width: min(300px, 65%); margin: 0 auto; touch-action: pan-y; }
+.picks { position: relative; min-height: 220px; max-width: min(300px, 65%); margin: 0 auto 28px; touch-action: pan-y; }
 .pick { position: absolute; inset: 0; cursor: pointer; overflow: hidden; border-radius: 22px; padding: 16px; display: flex; flex-direction: column; gap: 8px; border: 1px solid var(--line2); color: #fff; background: linear-gradient(135deg, hsl(var(--h), 68%, 38%), hsl(calc(var(--h) + 34), 62%, 22%) 130%); box-shadow: 0 20px 40px -22px rgba(0,0,0,.55); transition: transform .55s cubic-bezier(.22,1,.36,1), opacity .45s ease; }
-.pick[data-role="active"] { transform: none; opacity: 1; z-index: 3; }
-.pick[data-role="next"] { transform: translate(9%, 6%) rotate(7deg) scale(.93); opacity: .85; z-index: 2; }
+.pick[data-role="active"] { transform: none; opacity: 1; z-index: 5; }
+.pick[data-role="next"] { transform: translate(8%, 9%) rotate(6deg) scale(.94); opacity: .9; z-index: 4; }
+.pick[data-role="stack2"] { transform: translate(14%, 17%) rotate(10deg) scale(.88); opacity: .62; z-index: 3; }
+.pick[data-role="stack3"] { transform: translate(19%, 24%) rotate(13deg) scale(.82); opacity: .34; z-index: 2; }
 .pick[data-role="prev"] { transform: translateX(-108%) rotate(-9deg) scale(.9); opacity: 0; z-index: 1; }
-.pick[data-role="far-right"] { transform: translate(18%, 10%) rotate(11deg) scale(.86); opacity: 0; z-index: 0; }
+.pick[data-role="far-right"] { transform: translate(24%, 30%) rotate(15deg) scale(.78); opacity: 0; z-index: 0; }
 .pick[data-role="far-left"] { transform: translateX(-130%) rotate(-11deg) scale(.86); opacity: 0; z-index: 0; }
-.pick[data-role="next"], .pick[data-role="prev"], .pick[data-role="far-right"], .pick[data-role="far-left"] { pointer-events: none; }
+.pick[data-role="next"], .pick[data-role="stack2"], .pick[data-role="stack3"], .pick[data-role="prev"], .pick[data-role="far-right"], .pick[data-role="far-left"] { pointer-events: none; }
 .pick-top2 { display: flex; }
 .pick-badge { display: inline-flex; align-items: center; gap: 5px; padding: 5px 12px; border-radius: 999px; font-size: .74rem; font-weight: 800; letter-spacing: .02em; background: rgba(255,255,255,.22); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
 .pick-icon { position: absolute; right: 12px; top: 12px; filter: drop-shadow(0 10px 18px rgba(0,0,0,.4)); }
@@ -581,6 +583,8 @@ function pickRole(p, idx, n) {
   if (d < -n / 2) d += n;
   if (d === 0) return "active";
   if (d === 1) return "next";
+  if (d === 2) return "stack2";
+  if (d === 3) return "stack3";
   if (d === -1) return "prev";
   return d > 0 ? "far-right" : "far-left";
 }
