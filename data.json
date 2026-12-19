@@ -44,6 +44,38 @@
   },
   "apps": [
     {
+      "id": "facebook",
+      "name": "Facebook ♔",
+      "dev": "😉",
+      "cat": "Social Media, Massaging",
+      "ver": "589.0.0.103.55",
+      "size": "155 MB",
+      "android": "Android 12+",
+      "updated": "2026-12-19",
+      "downloads": 18,
+      "rating": 4.5,
+      "type": "mod",
+      "featured": true,
+      "desc": "",
+      "changes": [
+        "Ads Block ( সকল বিজ্ঞাপন ব্লক করা)",
+        "Unlock Messenger (ফেসবুকের ভেতরের চ্যাট করা যায়)",
+        "অরিজিনাল কোয়ালিটিতে ছবি ও ভিডিও পাঠানো যায় পোস্ট করা।",
+        "আলাদা কোনো অ্যাপ ছাড়াই সরাসরি ফেসবুক থেকে যেকোনো ভিডিও, রিলস, স্টোরি ও ছবি ডাউনলোড করা যায়।",
+        "Read receipts ও Typing indicator হাইড করা।",
+        "​কাউকে না জানিয়ে স্টোরি দেখা (View stories anonymously)।",
+        "​স্ক্রিনশট নেওয়ার অনুমতি (Allow screenshots) ও স্ক্রিনশট ডিটেকশন বন্ধ রাখা।",
+        "⚡ এ ছাড়া আরও ১০০+ ফিচার রয়েছে যা পছন্দমতো অন অফ করে নিতে পারেন⚡"
+      ],
+      "links": [
+        {
+          "label": "ডাউনলোড",
+          "url": "https://drive.google.com/file/d/19FdA_QsHJsKkscacMYTYFK5ECdrSB37g/view?usp=drivesdk"
+        }
+      ],
+      "icon": ""
+    },
+    {
       "id": "telegram",
       "name": "Telegram ♔",
       "dev": "𓆩❤️‍🔥𓆪〲𝗥𝗮𝗸𝖎𝗯ヽ⦂═━──♛",
