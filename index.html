@@ -235,6 +235,9 @@ header, main, footer, .ticker { position: relative; z-index: 1; }
 .meta .star { color: var(--a1); font-weight: 700; }
 .card-foot { margin-top: auto; display: flex; gap: 8px; flex-wrap: wrap; }
 .btn { height: 42px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--line2); background: var(--surface2); text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-weight: 600; white-space: nowrap; }
+.btn.xtra { flex: 1 1 100%; height: 38px; font-size: .82rem; font-weight: 700; border-radius: 11px; white-space: normal; }
+.btn.xtra.helper { background: var(--jade-soft); border-color: rgba(82,227,180,.4); color: var(--jade); }
+.btn.xtra.settings { background: var(--ruby-soft); border-color: rgba(255,107,134,.4); color: var(--ruby); }
 .btn.pri { background: linear-gradient(135deg, var(--a1), var(--a2)); color: var(--a-fg); border-color: transparent; font-weight: 700; flex: 1; }
 .btn.pri span { opacity: .75; font-weight: 600; font-size: .85em; }
 .btn.sm { height: 34px; padding: 0 12px; font-size: .85rem; }
@@ -263,7 +266,7 @@ header, main, footer, .ticker { position: relative; z-index: 1; }
   .grid.list .card { display: grid; grid-template-columns: minmax(0, 1.6fr) auto; align-items: center; gap: 10px 16px; }
   .grid.list .card-top { grid-column: 1; grid-row: 1; padding-right: 46px; }
   .grid.list .meta { grid-column: 2; grid-row: 1; justify-content: flex-end; }
-  .grid.list .card-foot { grid-column: 1 / -1; grid-row: 2; margin: 0; flex-wrap: nowrap; }
+  .grid.list .card-foot { grid-column: 1 / -1; grid-row: 2; margin: 0; }
 }
 
 footer { margin-top: 44px; padding-top: 28px; border-top: 1px solid var(--line); color: var(--muted); font-size: .88rem; }
@@ -308,6 +311,7 @@ footer { margin-top: 44px; padding-top: 28px; border-top: 1px solid var(--line);
 .sheet ul { margin: 0; padding-left: 1.2rem; color: var(--muted); }
 .dls { display: grid; gap: 8px; margin-top: 8px; }
 .dls .btn { height: 48px; justify-content: space-between; }
+.dls.xtra-wrap .btn.xtra { justify-content: center; height: 44px; }
 .sh-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 
 .fld { display: grid; gap: 4px; margin-bottom: 12px; min-width: 0; }
@@ -315,6 +319,7 @@ footer { margin-top: 44px; padding-top: 28px; border-top: 1px solid var(--line);
 .fld input, .fld select, .fld textarea { width: 100%; min-width: 0; border-radius: 10px; border: 1px solid var(--line2); background: var(--bg); padding: 10px 12px; }
 .fld textarea { min-height: 84px; resize: vertical; }
 .fld small { color: var(--muted); font-size: .78rem; }
+.hint { display: block; color: var(--muted); font-size: .78rem; margin: -6px 0 10px; }
 .row2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0 12px; }
 .chk { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
 .chk input { width: 20px; height: 20px; accent-color: var(--a2); }
@@ -379,6 +384,8 @@ function normApp(r) {
     type: TYPES[r.type] ? r.type : "original", featured: !!r.featured, desc: S(r.desc, 600),
     changes: (Array.isArray(r.changes) ? r.changes : []).map(function (x) { return S(x, 160).trim(); }).filter(Boolean).slice(0, 12),
     links: (Array.isArray(r.links) ? r.links : []).map(function (l) { return { label: S(l && l.label, 40).trim() || "ডাউনলোড", url: S(l && l.url, 1000).trim() }; }).filter(function (l) { return /^https:\/\//i.test(l.url); }).slice(0, 8),
+    helperUrl: /^https:\/\//i.test(S(r.helperUrl, 500).trim()) ? S(r.helperUrl, 500).trim() : "",
+    settingsUrl: /^https:\/\//i.test(S(r.settingsUrl, 500).trim()) ? S(r.settingsUrl, 500).trim() : "",
     icon: /^data:image\//.test(iconVal) ? iconVal : ""
   };
 }
@@ -502,6 +509,12 @@ function dl(a, cls) {
   if (l) return '<a class="btn pri ' + (cls || "") + '" href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer">ডাউনলোড <span>' + esc(a.size) + "</span></a>";
   return '<button class="btn pri ' + (cls || "") + '" type="button" data-nolink="1">ডাউনলোড <span>' + esc(a.size) + "</span></button>";
 }
+function extraHtml(a) {
+  var out = "";
+  if (a.helperUrl) out += '<a class="btn xtra helper" href="' + esc(a.helperUrl) + '" target="_blank" rel="noopener noreferrer">🧩 Premΐum Helper ♔</a>';
+  if (a.settingsUrl) out += '<a class="btn xtra settings" href="' + esc(a.settingsUrl) + '" target="_blank" rel="noopener noreferrer">⚙️ Premΐum Settings ♔</a>';
+  return out;
+}
 function cardHtml(a) {
   return '<article class="card">' +
     '<button class="fav" type="button" data-fav="' + a.id + '" aria-pressed="' + favs.has(a.id) + '" aria-label="পছন্দের তালিকায় রাখুন">♥</button>' +
@@ -513,7 +526,7 @@ function cardHtml(a) {
       '<button class="btn sm ghost2" type="button" data-open="' + a.id + '">বিস্তারিত</button>' +
     "</div>" +
     '<div class="meta"><span class="star">★ ' + a.rating.toFixed(1) + "</span><span>⬇ " + cnum(a.downloads) + "</span>" + badge(a) + (isNew(a) ? '<span class="badge new">NEW</span>' : "") + "</div>" +
-    '<div class="card-foot">' + dl(a) +
+    '<div class="card-foot">' + dl(a) + extraHtml(a) +
     (admin ? '<button class="btn sm" type="button" data-edit="' + a.id + '">সম্পাদনা</button>' : "") + "</div></article>";
 }
 function pickHtml(a) {
@@ -750,6 +763,7 @@ function openDetail(id, fromHash) {
     (a.desc ? "<h3>পরিচিতি</h3><div>" + esc(a.desc) + "</div>" : "") +
     (a.changes.length ? "<h3>এই ভার্সনে নতুন কী</h3><ul>" + a.changes.map(function (c) { return "<li>" + esc(c) + "</li>"; }).join("") + "</ul>" : "") +
     "<h3>ডাউনলোড</h3><div class=\"dls\">" + dls + "</div>" +
+    (extraHtml(a) ? "<h3>চালাতে এটাও লাগবে</h3><div class=\"dls xtra-wrap\">" + extraHtml(a) + "</div>" : "") +
     '<div class="sh-actions"><button class="btn sm" type="button" data-fav="' + a.id + '" aria-pressed="' + favs.has(a.id) + '">' + (favs.has(a.id) ? "♥ পছন্দের" : "♡ পছন্দ করুন") + '</button><button class="btn sm" type="button" data-copy="' + a.id + '">লিংক কপি</button>' + (admin ? '<button class="btn sm" type="button" data-edit="' + a.id + '">সম্পাদনা</button>' : "") + "</div>", "detail");
   if (!fromHash) { try { location.hash = "app-" + id; } catch (e) {} }
 }
@@ -762,7 +776,7 @@ function syncHash() {
 function fld(id, label, val, type, extra) { return '<div class="fld"><label for="' + id + '">' + label + '</label><input id="' + id + '" type="' + (type || "text") + '" value="' + esc(val) + '" ' + (extra || "") + "></div>"; }
 function openEditor(id) {
   var a = id ? find(id) : null; var isNew_ = !a;
-  a = a || { id: "", name: "", dev: "", cat: ui.cat !== "সব" ? ui.cat : "", ver: "", size: "", android: "Android 8.0+", updated: new Date().toISOString().slice(0, 10), downloads: 0, rating: 4.5, type: "original", featured: false, desc: "", changes: [], links: [], icon: "" };
+  a = a || { id: "", name: "", dev: "", cat: ui.cat !== "সব" ? ui.cat : "", ver: "", size: "", android: "Android 8.0+", updated: new Date().toISOString().slice(0, 10), downloads: 0, rating: 4.5, type: "original", featured: false, desc: "", changes: [], links: [], helperUrl: "", settingsUrl: "", icon: "" };
   editIcon = a.icon; delArm = false;
   var cats = []; data.apps.forEach(function (x) { if (cats.indexOf(x.cat) < 0) cats.push(x.cat); });
   showSheet(
@@ -777,6 +791,8 @@ function openEditor(id) {
     '<div class="fld"><label for="f-desc">পরিচিতি</label><textarea id="f-desc" maxlength="600">' + esc(a.desc) + "</textarea></div>" +
     '<div class="fld"><label for="f-changes">নতুন কী (প্রতি লাইনে একটি)</label><textarea id="f-changes">' + esc(a.changes.join("\n")) + "</textarea></div>" +
     '<div class="fld"><label for="f-links">ডাউনলোড লিংক (প্রতি লাইনে একটি)</label><textarea id="f-links" placeholder="Mirror 1 | https://...">' + esc(a.links.map(function (l) { return l.label + " | " + l.url; }).join("\n")) + '</textarea><small>ফরম্যাট: নাম | https://লিংক। শুধু https লিংক চলবে।</small></div>' +
+    '<div class="row2">' + fld("f-helper", "🧩 Premΐum Helper ♔ লিংক (ঐচ্ছিক)", a.helperUrl, "url", 'maxlength="500" placeholder="https://..."') + fld("f-settings", "⚙️ Premΐum Settings ♔ লিংক (ঐচ্ছিক)", a.settingsUrl, "url", 'maxlength="500" placeholder="https://..."') + "</div>" +
+    '<small class="hint">এই অ্যাপ চালাতে যদি Premΐum Helper বা Premΐum Settings দরকার না হয়, এই ঘরগুলো খালি রাখুন — তাহলে এক্সট্রা বাটন দেখাবে না।</small>' +
     '<div class="fld"><span class="lbl">আইকন</span><div class="iconrow"><span id="iconprev"></span><input id="f-icon" type="file" accept="image/png,image/jpeg,image/webp,image/gif"><button class="btn sm" type="button" data-act="icon-clear">সরান</button></div><small>ছবি বেছে নিলে এটি স্বয়ংক্রিয়ভাবে ছোট করে বসে যাবে।</small></div>' +
     '<p class="err" id="ferr" role="alert"></p>' +
     '<div class="sh-actions"><button class="btn pri" type="submit">সংরক্ষণ</button>' + (isNew_ ? "" : '<button class="btn danger" type="button" data-act="del" data-id="' + esc(a.id) + '">মুছুন</button>') + '<button class="btn" type="button" data-close="1">বাতিল</button></div></form>', "edit");
@@ -791,8 +807,11 @@ function saveEditor(form) {
   if (!v("f-name").trim()) { $("ferr").textContent = "অ্যাপের নাম দিন।"; $("f-name").focus(); return; }
   var pl = parseLinks(v("f-links"));
   if (pl.bad) { $("ferr").textContent = pl.bad + "টি লিংক https দিয়ে শুরু হয়নি। ঠিক করে আবার সংরক্ষণ করুন।"; return; }
+  var helperUrl = v("f-helper").trim(), settingsUrl = v("f-settings").trim();
+  if (helperUrl && !/^https:\/\//i.test(helperUrl)) { $("ferr").textContent = "Premΐum Helper লিংকটি অবশ্যই https:// দিয়ে শুরু হতে হবে।"; return; }
+  if (settingsUrl && !/^https:\/\//i.test(settingsUrl)) { $("ferr").textContent = "Premΐum Settings লিংকটি অবশ্যই https:// দিয়ে শুরু হতে হবে।"; return; }
   var id = form.dataset.id || slug(v("f-name"), data.apps.map(function (x) { return x.id; }));
-  var o = normApp({ id: id, name: v("f-name"), dev: v("f-dev"), cat: v("f-cat"), ver: v("f-ver"), size: v("f-size"), android: v("f-android"), updated: v("f-updated"), downloads: v("f-downloads"), rating: v("f-rating"), type: v("f-type"), featured: $("f-feat").checked, desc: v("f-desc"), changes: v("f-changes").split("\n"), links: pl.list, icon: editIcon });
+  var o = normApp({ id: id, name: v("f-name"), dev: v("f-dev"), cat: v("f-cat"), ver: v("f-ver"), size: v("f-size"), android: v("f-android"), updated: v("f-updated"), downloads: v("f-downloads"), rating: v("f-rating"), type: v("f-type"), featured: $("f-feat").checked, desc: v("f-desc"), changes: v("f-changes").split("\n"), links: pl.list, helperUrl: helperUrl, settingsUrl: settingsUrl, icon: editIcon });
   var i = data.apps.findIndex(function (x) { return x.id === id; });
   if (i >= 0) data.apps[i] = o; else data.apps.unshift(o);
   dirty = true; hideSheet(); renderAll(); toast("খসড়ায় রাখা হয়েছে। সবাইকে দেখাতে ‘প্রকাশ করুন’ চাপুন।");
